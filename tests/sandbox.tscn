@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b2cwp37u5tgxf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mkywb"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mkywb"]
+size = Vector2(40, 40)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hyy1j"]
+
+[sub_resource type="Sky" id="Sky_un0uw"]
+sky_material = SubResource("ProceduralSkyMaterial_hyy1j")
+
+[sub_resource type="Environment" id="Environment_defw1"]
+background_mode = 2
+sky = SubResource("Sky_un0uw")
+tonemap_mode = 2
+
+[node name="Sandbox" type="Node3D" unique_id=1808228511]
+
+[node name="floor" type="StaticBody3D" parent="." unique_id=1232968778]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=1698416383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_mkywb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor" unique_id=2071907418]
+mesh = SubResource("PlaneMesh_mkywb")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=964071813]
+transform = Transform3D(-0.8597231, 0.3686138, 0.35355338, -0.0123407515, -0.70699906, 0.70710677, 0.51061124, 0.6035529, 0.6123724, 0, 27.688074, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=329526952]
+environment = SubResource("Environment_defw1")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=206951947]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 3, 8)
