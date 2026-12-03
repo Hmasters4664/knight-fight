@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b2cwp37u5tgxf"]
 
+[ext_resource type="Script" uid="uid://coehnxi75ofa7" path="res://tests/spinner.gd" id="1_7t88p"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_mkywb"]
 size = Vector3(40, 1, 40)
 
@@ -15,6 +17,8 @@ sky_material = SubResource("ProceduralSkyMaterial_hyy1j")
 background_mode = 2
 sky = SubResource("Sky_un0uw")
 tonemap_mode = 2
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_defw1"]
 
 [node name="Sandbox" type="Node3D" unique_id=1808228511]
 
@@ -36,3 +40,8 @@ environment = SubResource("Environment_defw1")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=206951947]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 3, 8)
+
+[node name="Capsule" type="MeshInstance3D" parent="." unique_id=1842445463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_defw1")
+script = ExtResource("1_7t88p")
