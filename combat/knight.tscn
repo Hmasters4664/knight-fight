@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bg7dkn6fypafx"]
 
 [ext_resource type="Script" uid="uid://dxfilok3eexrj" path="res://combat/knight.gd" id="1_cvqp1"]
+[ext_resource type="Script" uid="uid://cf3m6w16c7g4q" path="res://combat/camera_rig.gd" id="2_7xhm3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mkywb"]
 radius = 0.35
@@ -18,6 +19,7 @@ script = ExtResource("1_cvqp1")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1617769671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+script = ExtResource("2_7xhm3")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=40215953]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)

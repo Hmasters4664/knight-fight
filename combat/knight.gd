@@ -9,6 +9,8 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 @onready var model: Node3D = $Model
 
+@onready var camera_pivot: Node3D = $CameraPivot
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -16,8 +18,9 @@ func _physics_process(delta: float) -> void:
 
 	# 2. Read input as a 2D vector: x = left/right, y = forward/back.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var dir := Vector3(input_dir.x, 0.0, input_dir.y).normalized()
-
+	var dir := camera_pivot.global_basis * Vector3(input_dir.x, 0.0, input_dir.y)
+	dir.y = 0.0
+	dir = dir.normalized()
 	# Determine speed and set the speed velocity
 	var speed := run_speed if Input.is_action_pressed("sprint") else walk_speed
 	velocity.x = dir.x * speed
