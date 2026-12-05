@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b2cwp37u5tgxf"]
 
 [ext_resource type="Script" uid="uid://coehnxi75ofa7" path="res://tests/spinner.gd" id="1_7t88p"]
+[ext_resource type="Script" uid="uid://jtn17aujatnf" path="res://tests/input_test.gd" id="2_41f7g"]
+[ext_resource type="Script" uid="uid://bbahxb8cl811" path="res://tests/health_test.gd" id="3_vkueb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mkywb"]
 size = Vector3(40, 1, 40)
@@ -45,3 +47,9 @@ transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.965
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_defw1")
 script = ExtResource("1_7t88p")
+
+[node name="InputTest" type="Node" parent="." unique_id=923284288]
+script = ExtResource("2_41f7g")
+
+[node name="Health" type="Node" parent="." unique_id=155810216]
+script = ExtResource("3_vkueb")
