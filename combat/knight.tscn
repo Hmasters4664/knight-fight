@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bg7dkn6fypafx"]
+
+[ext_resource type="Script" uid="uid://dxfilok3eexrj" path="res://combat/knight.gd" id="1_cvqp1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mkywb"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mkywb"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_mkywb"]
+size = Vector3(0.2, 0.2, 0.3)
+
+[node name="Knight" type="CharacterBody3D" unique_id=1035956237]
+script = ExtResource("1_cvqp1")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1617769671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=40215953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
+spring_length = 3.5
+margin = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=896163759]
+current = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1250867343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_mkywb")
+
+[node name="Model" type="Node3D" parent="." unique_id=1104680855]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Model" unique_id=2141579121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_mkywb")
+
+[node name="Nose" type="MeshInstance3D" parent="Model" unique_id=704331318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.35)
+mesh = SubResource("BoxMesh_mkywb")

@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://b2cwp37u5tgxf"]
 
-[ext_resource type="Script" uid="uid://coehnxi75ofa7" path="res://tests/spinner.gd" id="1_7t88p"]
-[ext_resource type="Script" uid="uid://jtn17aujatnf" path="res://tests/input_test.gd" id="2_41f7g"]
-[ext_resource type="Script" uid="uid://bbahxb8cl811" path="res://tests/health_test.gd" id="3_vkueb"]
+[ext_resource type="PackedScene" uid="uid://bg7dkn6fypafx" path="res://combat/knight.tscn" id="1_7t88p"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mkywb"]
 size = Vector3(40, 1, 40)
@@ -20,7 +18,17 @@ background_mode = 2
 sky = SubResource("Sky_un0uw")
 tonemap_mode = 2
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_defw1"]
+[sub_resource type="BoxMesh" id="BoxMesh_mkywb"]
+size = Vector3(6, 2, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_defw1"]
+size = Vector3(6, 2, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7t88p"]
+size = Vector3(4, 1, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_defw1"]
+size = Vector3(4, 1, 4)
 
 [node name="Sandbox" type="Node3D" unique_id=1808228511]
 
@@ -41,15 +49,34 @@ shadow_enabled = true
 environment = SubResource("Environment_defw1")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=206951947]
-transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 3, 8)
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 12, 14)
 
-[node name="Capsule" type="MeshInstance3D" parent="." unique_id=1842445463]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_defw1")
-script = ExtResource("1_7t88p")
+[node name="Knight" parent="." unique_id=1035956237 instance=ExtResource("1_7t88p")]
 
-[node name="InputTest" type="Node" parent="." unique_id=923284288]
-script = ExtResource("2_41f7g")
+[node name="Wall" type="StaticBody3D" parent="." unique_id=487731484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -5)
 
-[node name="Health" type="Node" parent="." unique_id=155810216]
-script = ExtResource("3_vkueb")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall" unique_id=519811573]
+mesh = SubResource("BoxMesh_mkywb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall" unique_id=1375956892]
+shape = SubResource("BoxShape3D_defw1")
+
+[node name="Wall2" type="StaticBody3D" parent="." unique_id=1464547386]
+transform = Transform3D(0.54958665, 0, 0.8354367, 0, 1, 0, -0.8354367, 0, 0.54958665, 5, 1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall2" unique_id=2121668695]
+mesh = SubResource("BoxMesh_mkywb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall2" unique_id=945955859]
+shape = SubResource("BoxShape3D_defw1")
+
+[node name="Platform" type="StaticBody3D" parent="." unique_id=840417703]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform" unique_id=1460482832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 0)
+shape = SubResource("BoxShape3D_7t88p")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platform" unique_id=1827956210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 0)
+mesh = SubResource("BoxMesh_defw1")
