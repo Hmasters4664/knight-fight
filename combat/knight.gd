@@ -11,6 +11,20 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 @onready var camera_pivot: Node3D = $CameraPivot
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+
+func _update_animation() -> void:
+	var speed := Vector2(velocity.x, velocity.z).length()
+	var animation: StringName = &"UAL1_Standard/Idle"
+	if speed > 5.0:
+		animation = &"UAL1_Standard/Jog_Fwd"
+	elif speed > 0.1:
+		animation = &"UAL1_Standard/Walk"
+	
+	if animation_player.current_animation != animation:
+		animation_player.play(animation, 0.2)
+
 func _physics_process(delta: float) -> void:
 	var rig := camera_pivot as Node3D
 	# Add the gravity.
@@ -38,3 +52,4 @@ func _physics_process(delta: float) -> void:
 
 
 	move_and_slide()
+	_update_animation()
