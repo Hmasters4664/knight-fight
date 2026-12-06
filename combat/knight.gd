@@ -12,6 +12,7 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var camera_pivot: Node3D = $CameraPivot
 
 func _physics_process(delta: float) -> void:
+	var rig := camera_pivot as Node3D
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y -= gravity * delta
@@ -26,8 +27,12 @@ func _physics_process(delta: float) -> void:
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
 
+	if rig.get("first_person"):
+	# The pivot looks along -Z and the model faces +Z, so add half a turn (PI).
+		model.rotation.y = rig.rotation.y + PI
+
 	#turn the model towards the movement direction
-	if dir != Vector3.ZERO:
+	elif dir != Vector3.ZERO:
 		var target_yaw := atan2(dir.x, dir.z)
 		model.rotation.y = lerp_angle(model.rotation.y, target_yaw, turn_speed * delta)
 
