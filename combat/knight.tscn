@@ -3,13 +3,110 @@
 [ext_resource type="Script" uid="uid://dxfilok3eexrj" path="res://combat/knight.gd" id="1_cvqp1"]
 [ext_resource type="Script" uid="uid://cf3m6w16c7g4q" path="res://combat/camera_rig.gd" id="2_7xhm3"]
 [ext_resource type="PackedScene" uid="uid://d03d8f4aqfc" path="res://assets/characters/Knight.glb" id="3_fgpfb"]
+[ext_resource type="AnimationLibrary" uid="uid://cegbjh8c135ec" path="res://assets/characters/mixamo/LeftStrafe.fbx" id="4_2ackc"]
 [ext_resource type="AnimationLibrary" uid="uid://biaq5y3cjwpkp" path="res://assets/characters/ual1/UAL1_Standard.glb" id="4_e3ag6"]
 [ext_resource type="AnimationLibrary" uid="uid://7ubjt3a6u563" path="res://assets/characters/ual2/UAL2_Standard.glb" id="5_7iyfr"]
+[ext_resource type="AnimationLibrary" uid="uid://igpkfnm5vu8u" path="res://assets/characters/mixamo/RightStrafe.fbx" id="5_80kep"]
 [ext_resource type="AnimationLibrary" uid="uid://b2jme62q6f7o6" path="res://assets/characters/mixamo/strafe_ss.fbx" id="6_2ackc"]
+[ext_resource type="AnimationLibrary" uid="uid://dawvlxkn8jdxv" path="res://assets/characters/mixamo/walk_backwards.fbx" id="7_e3ag6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mkywb"]
 radius = 0.35
 height = 1.8
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_fgpfb"]
+fadein_time = 0.1
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e3ag6"]
+animation = &"UAL1_Standard/Sword_Attack"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_7iyfr"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fgpfb"]
+animation = &"UAL1_Standard/Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7iyfr"]
+animation = &"UAL1_Standard/Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2ackc"]
+animation = &"UAL1_Standard/Jog_Fwd"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_2ackc"]
+min_space = 0.0
+max_space = 7.0
+snap = 0.5
+blend_point_0/node = SubResource("AnimationNodeAnimation_fgpfb")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"UAL1_Standard_Idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_7iyfr")
+blend_point_1/pos = 3.5
+blend_point_1/name = &"UAL1_Standard_Walk"
+blend_point_2/node = SubResource("AnimationNodeAnimation_2ackc")
+blend_point_2/pos = 6.5
+blend_point_2/name = &"UAL1_Standard_Jog_Fwd"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_80kep"]
+animation = &"UAL1_Standard/Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fg305"]
+animation = &"UAL1_Standard/Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4vw67"]
+animation = &"walk_backwards/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yjqhj"]
+animation = &"UAL1_Standard/Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6rxaf"]
+animation = &"UAL1_Standard/Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5ws04"]
+animation = &"LeftStrafe/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_we8ym"]
+animation = &"RightStrafe/mixamo_com"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_fg305"]
+min_space = Vector2(-4, -4)
+max_space = Vector2(4, 4)
+snap = Vector2(0.5, 0.5)
+blend_point_0/node = SubResource("AnimationNodeAnimation_80kep")
+blend_point_0/pos = Vector2(0, 0)
+blend_point_0/name = &"UAL1_Standard_Idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_fg305")
+blend_point_1/pos = Vector2(0, 3.5)
+blend_point_1/name = &"UAL1_Standard_Walk"
+blend_point_2/node = SubResource("AnimationNodeAnimation_4vw67")
+blend_point_2/pos = Vector2(0, -4)
+blend_point_2/name = &"walk_backwards_mixamo_com"
+blend_point_3/node = SubResource("AnimationNodeAnimation_yjqhj")
+blend_point_3/pos = Vector2(2.5, 2.5)
+blend_point_3/name = &"UAL1_Standard_Walk 2"
+blend_point_4/node = SubResource("AnimationNodeAnimation_6rxaf")
+blend_point_4/pos = Vector2(-2.5, 2.5)
+blend_point_4/name = &"UAL1_Standard_Walk 3"
+blend_point_5/node = SubResource("AnimationNodeAnimation_5ws04")
+blend_point_5/pos = Vector2(-3.5, 0)
+blend_point_5/name = &"LeftStrafe_mixamo_com"
+blend_point_6/node = SubResource("AnimationNodeAnimation_we8ym")
+blend_point_6/pos = Vector2(3.5, 0)
+blend_point_6/name = &"RightStrafe_mixamo_com"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_mkywb"]
+graph_offset = Vector2(-493.02475, -242.6287)
+nodes/output/position = Vector2(1088, -176)
+nodes/Locomotion/node = SubResource("AnimationNodeBlendSpace1D_2ackc")
+nodes/Locomotion/position = Vector2(-416, -432)
+nodes/Strafe/node = SubResource("AnimationNodeBlendSpace2D_fg305")
+nodes/Strafe/position = Vector2(-416, -224)
+nodes/Action/node = SubResource("AnimationNodeOneShot_fgpfb")
+nodes/Action/position = Vector2(640, -192)
+nodes/AttackTest/node = SubResource("AnimationNodeAnimation_e3ag6")
+nodes/AttackTest/position = Vector2(-400, 288)
+nodes/LockOn/node = SubResource("AnimationNodeBlend2_7iyfr")
+nodes/LockOn/position = Vector2(176, -416)
+node_connections = [&"output", 0, &"Action", &"Action", 0, &"LockOn", &"Action", 1, &"AttackTest", &"LockOn", 0, &"Locomotion", &"LockOn", 1, &"Strafe"]
 
 [node name="Knight" type="CharacterBody3D" unique_id=1035956237]
 script = ExtResource("1_cvqp1")
@@ -36,6 +133,20 @@ shape = SubResource("CapsuleShape3D_mkywb")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=753049049]
 root_node = NodePath("../Model/Knight")
+libraries/LeftStrafe = ExtResource("4_2ackc")
+libraries/RightStrafe = ExtResource("5_80kep")
 libraries/UAL1_Standard = ExtResource("4_e3ag6")
 libraries/UAL2_Standard = ExtResource("5_7iyfr")
 libraries/strafe_ss = ExtResource("6_2ackc")
+libraries/walk_backwards = ExtResource("7_e3ag6")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=2108577316]
+root_node = NodePath("../Model/Knight")
+tree_root = SubResource("AnimationNodeBlendTree_mkywb")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Locomotion/blend_position = -0.0029686175
+parameters/Strafe/blend_position = Vector2(-3.547901, -0.1459856)
+parameters/Action/active = false
+parameters/Action/internal_active = false
+parameters/Action/request = 0
+parameters/LockOn/blend_amount = 0.0
