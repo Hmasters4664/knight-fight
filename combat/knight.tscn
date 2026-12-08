@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bg7dkn6fypafx"]
 
-[ext_resource type="Script" uid="uid://dxfilok3eexrj" path="res://combat/knight.gd" id="1_cvqp1"]
-[ext_resource type="Script" uid="uid://cf3m6w16c7g4q" path="res://combat/camera_rig.gd" id="2_7xhm3"]
+[ext_resource type="Script" uid="uid://ko6g7s7gqb6q" path="res://combat/combatant.gd" id="1_yjqhj"]
 [ext_resource type="PackedScene" uid="uid://d03d8f4aqfc" path="res://assets/characters/Knight.glb" id="3_fgpfb"]
 [ext_resource type="AnimationLibrary" uid="uid://cegbjh8c135ec" path="res://assets/characters/mixamo/LeftStrafe.fbx" id="4_2ackc"]
 [ext_resource type="AnimationLibrary" uid="uid://biaq5y3cjwpkp" path="res://assets/characters/ual1/UAL1_Standard.glb" id="4_e3ag6"]
@@ -9,6 +8,11 @@
 [ext_resource type="AnimationLibrary" uid="uid://igpkfnm5vu8u" path="res://assets/characters/mixamo/RightStrafe.fbx" id="5_80kep"]
 [ext_resource type="AnimationLibrary" uid="uid://b2jme62q6f7o6" path="res://assets/characters/mixamo/strafe_ss.fbx" id="6_2ackc"]
 [ext_resource type="AnimationLibrary" uid="uid://dawvlxkn8jdxv" path="res://assets/characters/mixamo/walk_backwards.fbx" id="7_e3ag6"]
+[ext_resource type="Script" uid="uid://cb4rxux7o6k80" path="res://controllers/player_controller.gd" id="9_6rxaf"]
+[ext_resource type="Script" uid="uid://ct3u1v4lb8odk" path="res://combat/components/health_component.gd" id="11_we8ym"]
+[ext_resource type="Script" uid="uid://bp8kkta8fy1k6" path="res://combat/components/stamina_component.gd" id="12_onmum"]
+[ext_resource type="Script" uid="uid://6y68qgk72uoo" path="res://controllers/animation_controller.gd" id="13_nmph3"]
+[ext_resource type="Script" uid="uid://m74qp62ol5n2" path="res://combat/components/movement_component.gd" id="13_yjqhj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mkywb"]
 radius = 0.35
@@ -109,19 +113,7 @@ nodes/LockOn/position = Vector2(176, -416)
 node_connections = [&"output", 0, &"Action", &"Action", 0, &"LockOn", &"Action", 1, &"AttackTest", &"LockOn", 0, &"Locomotion", &"LockOn", 1, &"Strafe"]
 
 [node name="Knight" type="CharacterBody3D" unique_id=1035956237]
-script = ExtResource("1_cvqp1")
-
-[node name="CameraPivot" type="Node3D" parent="." unique_id=1617769671]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
-script = ExtResource("2_7xhm3")
-
-[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=40215953]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
-spring_length = 3.5
-margin = 0.2
-
-[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=896163759]
-current = true
+script = ExtResource("1_yjqhj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1250867343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -150,3 +142,22 @@ parameters/Action/active = false
 parameters/Action/internal_active = false
 parameters/Action/request = 0
 parameters/LockOn/blend_amount = 0.0
+
+[node name="Controller" type="Node3D" parent="." unique_id=66324600]
+script = ExtResource("9_6rxaf")
+
+[node name="Health" type="Node" parent="." unique_id=949751970]
+script = ExtResource("11_we8ym")
+
+[node name="Stamina" type="Node" parent="." unique_id=7835193]
+script = ExtResource("12_onmum")
+metadata/_custom_type_script = "uid://bp8kkta8fy1k6"
+
+[node name="AnimationController" type="Node" parent="." unique_id=1485967773 node_paths=PackedStringArray("animation_tree")]
+script = ExtResource("13_nmph3")
+animation_tree = NodePath("../AnimationTree")
+metadata/_custom_type_script = "uid://6y68qgk72uoo"
+
+[node name="Movement" type="Node" parent="." unique_id=618269086]
+script = ExtResource("13_yjqhj")
+metadata/_custom_type_script = "uid://m74qp62ol5n2"
