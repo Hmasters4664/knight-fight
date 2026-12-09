@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b2cwp37u5tgxf"]
 
 [ext_resource type="PackedScene" uid="uid://bg7dkn6fypafx" path="res://combat/knight.tscn" id="1_7t88p"]
+[ext_resource type="Script" uid="uid://b7sb6jn5a2j7i" path="res://tests/debug_keys.gd" id="2_41f7g"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mkywb"]
 size = Vector3(40, 1, 40)
@@ -77,3 +78,7 @@ shape = SubResource("BoxShape3D_7t88p")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Platform" unique_id=1827956210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 0)
 mesh = SubResource("BoxMesh_defw1")
+
+[node name="DebugKeys" type="Node" parent="." unique_id=656552803 node_paths=PackedStringArray("knight")]
+script = ExtResource("2_41f7g")
+knight = NodePath("../Knight")

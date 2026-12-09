@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bg7dkn6fypafx"]
 
 [ext_resource type="Script" uid="uid://ko6g7s7gqb6q" path="res://combat/combatant.gd" id="1_yjqhj"]
+[ext_resource type="Script" uid="uid://bso178baj1mom" path="res://tests/debug_state_label.gd" id="2_wo3yh"]
 [ext_resource type="PackedScene" uid="uid://d03d8f4aqfc" path="res://assets/characters/Knight.glb" id="3_fgpfb"]
 [ext_resource type="AnimationLibrary" uid="uid://cegbjh8c135ec" path="res://assets/characters/mixamo/LeftStrafe.fbx" id="4_2ackc"]
 [ext_resource type="AnimationLibrary" uid="uid://biaq5y3cjwpkp" path="res://assets/characters/ual1/UAL1_Standard.glb" id="4_e3ag6"]
@@ -13,6 +14,14 @@
 [ext_resource type="Script" uid="uid://bp8kkta8fy1k6" path="res://combat/components/stamina_component.gd" id="12_onmum"]
 [ext_resource type="Script" uid="uid://6y68qgk72uoo" path="res://controllers/animation_controller.gd" id="13_nmph3"]
 [ext_resource type="Script" uid="uid://m74qp62ol5n2" path="res://combat/components/movement_component.gd" id="13_yjqhj"]
+[ext_resource type="Script" uid="uid://cmkmsy3qmw1co" path="res://combat/state_machine.gd" id="14_er68s"]
+[ext_resource type="Script" uid="uid://x84dwel2frnf" path="res://combat/states/idle_state.gd" id="15_wo3yh"]
+[ext_resource type="Script" uid="uid://0xtpml2p6av4" path="res://combat/states/move_state.gd" id="16_dewii"]
+[ext_resource type="Script" uid="uid://cbwgop83m88ts" path="res://combat/states/attack_state.gd" id="17_2gt7a"]
+[ext_resource type="Script" uid="uid://cx4upw3iipmxj" path="res://combat/states/block_state.gd" id="18_ivc2q"]
+[ext_resource type="Script" uid="uid://be630jsckebe6" path="res://combat/states/dodge_state.gd" id="19_qwjjn"]
+[ext_resource type="Script" uid="uid://iy7chjnr6hbp" path="res://combat/states/stagger_state.gd" id="20_e8v0p"]
+[ext_resource type="Script" uid="uid://khokxk62u60o" path="res://combat/states/dead_state.gd" id="21_hmyu5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mkywb"]
 radius = 0.35
@@ -115,6 +124,12 @@ node_connections = [&"output", 0, &"Action", &"Action", 0, &"LockOn", &"Action",
 [node name="Knight" type="CharacterBody3D" unique_id=1035956237]
 script = ExtResource("1_yjqhj")
 
+[node name="Label3D" type="Label3D" parent="." unique_id=210284067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+billboard = 1
+text = "TEST"
+script = ExtResource("2_wo3yh")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1250867343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_mkywb")
@@ -161,3 +176,29 @@ metadata/_custom_type_script = "uid://6y68qgk72uoo"
 [node name="Movement" type="Node" parent="." unique_id=618269086]
 script = ExtResource("13_yjqhj")
 metadata/_custom_type_script = "uid://m74qp62ol5n2"
+
+[node name="StateMachine" type="Node" parent="." unique_id=256774596 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("14_er68s")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://cmkmsy3qmw1co"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1312975222]
+script = ExtResource("15_wo3yh")
+
+[node name="Move" type="Node" parent="StateMachine" unique_id=257745059]
+script = ExtResource("16_dewii")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1882676697]
+script = ExtResource("17_2gt7a")
+
+[node name="Block" type="Node" parent="StateMachine" unique_id=658341499]
+script = ExtResource("18_ivc2q")
+
+[node name="Dodge" type="Node" parent="StateMachine" unique_id=1756872589]
+script = ExtResource("19_qwjjn")
+
+[node name="Stagger" type="Node" parent="StateMachine" unique_id=1694021848]
+script = ExtResource("20_e8v0p")
+
+[node name="Dead" type="Node" parent="StateMachine" unique_id=123185969]
+script = ExtResource("21_hmyu5")

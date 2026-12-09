@@ -10,11 +10,10 @@ var intent := CombatIntent.new()
 @onready var health: HealthComponent = $Health
 @onready var stamina: StaminaComponent = $Stamina
 @onready var animation: AnimationController = $AnimationController
+@onready var state_machine: StateMachine = $StateMachine
 
 
 func _physics_process(delta: float) -> void:
 	controller.update_intent(intent, delta)
-	movement.move(intent, delta)
+	state_machine.physics_update(delta)
 	animation._update_animation(velocity, intent.lock_on != null or intent.use_face_yaw, delta)
-	if intent.attack_light:
-		animation.fire_action() # temporary: Day 8 moves this into the Attack state

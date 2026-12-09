@@ -6,7 +6,7 @@ var hidden: bool = false
 
 
 # Runs every frame AFTER the animation has posed the skeleton.
-func _process_modification_with_delta(delta: float) -> void:
+func _process_modification_with_delta(_delta: float) -> void:
 	if not hidden:
 		return
 	var skeleton := get_skeleton()

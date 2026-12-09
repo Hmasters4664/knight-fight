@@ -4,7 +4,7 @@ extends Node
 @export var animation_tree: AnimationTree
 @onready var body := get_parent() as Combatant
 
-var strafing := false
+
 var lock_blend := 0.0
 
 func _update_animation(velocity: Vector3, strafing: bool, delta: float) -> void:
