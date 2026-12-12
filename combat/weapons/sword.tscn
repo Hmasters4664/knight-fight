@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bum36neo74qeo"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mkywb"]
+size = Vector3(0.05, 0.9, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_defw1"]
+size = Vector3(0.2, 0.03, 0.04)
+
+[node name="Sword" type="Node3D" unique_id=1900222331]
+
+[node name="blade" type="MeshInstance3D" parent="." unique_id=710306651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_mkywb")
+
+[node name="crossgaurd" type="MeshInstance3D" parent="." unique_id=1828517726]
+mesh = SubResource("BoxMesh_defw1")

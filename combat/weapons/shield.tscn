@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cokwepnmsbfr3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mkywb"]
+size = Vector3(0.45, 0.6, 0.05)
+
+[node name="Shield" type="Node3D" unique_id=1405128997]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1074081680]
+mesh = SubResource("BoxMesh_mkywb")

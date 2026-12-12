@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ceu1877dr1cdo"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mkywb"]
+size = Vector3(0.05, 1.1, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_defw1"]
+size = Vector3(0.04, 0.3, 0.04)
+
+[node name="Longsword" type="Node3D" unique_id=1144387363]
+
+[node name="blade" type="MeshInstance3D" parent="." unique_id=848043893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("BoxMesh_mkywb")
+
+[node name="grip" type="MeshInstance3D" parent="." unique_id=502610952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_defw1")
