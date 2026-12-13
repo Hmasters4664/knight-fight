@@ -1,16 +1,36 @@
 [gd_scene format=3 uid="uid://bum36neo74qeo"]
 
+[ext_resource type="Script" uid="uid://d4afsm2muu2p3" path="res://addons/melee_kit/held_item.gd" id="1_6fqat"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_mkywb"]
 size = Vector3(0.05, 0.9, 0.02)
 
 [sub_resource type="BoxMesh" id="BoxMesh_defw1"]
 size = Vector3(0.2, 0.03, 0.04)
 
-[node name="Sword" type="Node3D" unique_id=1900222331]
+[sub_resource type="BoxMesh" id="BoxMesh_e8v0p"]
+size = Vector3(0.035, 0.016, 0.035)
 
-[node name="blade" type="MeshInstance3D" parent="." unique_id=710306651]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+[node name="Sword" type="Node3D" unique_id=1900222331]
+script = ExtResource("1_6fqat")
+handle_radius = 0.017
+
+[node name="Blade" type="MeshInstance3D" parent="." unique_id=710306651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003, 0.5, -0.002)
 mesh = SubResource("BoxMesh_mkywb")
 
-[node name="crossgaurd" type="MeshInstance3D" parent="." unique_id=1828517726]
+[node name="Crossgaurd" type="MeshInstance3D" parent="." unique_id=1828517726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 mesh = SubResource("BoxMesh_defw1")
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=1584381687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("BoxMesh_e8v0p")
+
+[node name="Grip" type="Marker3D" parent="." unique_id=1637659040]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.05, 0)
+
+[node name="Base" type="Marker3D" parent="." unique_id=2081375517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="Tip" type="Marker3D" parent="." unique_id=150463001]

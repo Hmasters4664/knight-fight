@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cyctsrf6ti4ar"]
 
+[ext_resource type="Script" uid="uid://d4afsm2muu2p3" path="res://addons/melee_kit/held_item.gd" id="1_xnt0e"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_mkywb"]
 size = Vector3(0.04, 0.6, 0.04)
 
@@ -7,11 +9,22 @@ size = Vector3(0.04, 0.6, 0.04)
 size = Vector3(0.12, 0.15, 0.12)
 
 [node name="Mace" type="Node3D" unique_id=1896773401]
+script = ExtResource("1_xnt0e")
+handle_radius = 0.02
 
-[node name="handle" type="MeshInstance3D" parent="." unique_id=1098624431]
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=1098624431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 mesh = SubResource("BoxMesh_mkywb")
 
-[node name="head" type="MeshInstance3D" parent="." unique_id=188835626]
+[node name="Head" type="MeshInstance3D" parent="." unique_id=188835626]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 mesh = SubResource("BoxMesh_defw1")
+
+[node name="Grip" type="Marker3D" parent="." unique_id=942993863]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.12, 0)
+
+[node name="Base" type="Marker3D" parent="." unique_id=1498657005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 0)
+
+[node name="Tip" type="Marker3D" parent="." unique_id=361426138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73, 0)
