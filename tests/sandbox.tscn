@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bg7dkn6fypafx" path="res://combat/knight.tscn" id="1_7t88p"]
 [ext_resource type="Script" uid="uid://b7sb6jn5a2j7i" path="res://tests/debug_keys.gd" id="2_41f7g"]
+[ext_resource type="Script" uid="uid://dl3028thkcly3" path="res://controllers/idle_controller.gd" id="2_vkueb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mkywb"]
 size = Vector3(40, 1, 40)
@@ -33,6 +34,32 @@ size = Vector3(4, 1, 4)
 
 [node name="Sandbox" type="Node3D" unique_id=1808228511]
 
+[node name="Dummy" parent="." unique_id=1035956237 instance=ExtResource("1_7t88p")]
+transform = Transform3D(-0.9917064, 0, -0.1285241, 0, 1, 0, 0.1285241, 0, -0.9917064, 0, 0, 5.002016)
+
+[node name="GeneralSkeleton" parent="Dummy/Model/Knight/Armature" parent_id_path=PackedInt32Array(1035956237, 676653382, 855730588) index="0" unique_id=1692474875]
+bones/1/position = Vector3(0.0039043922, 0.8721294, -0.08681254)
+bones/1/rotation = Quaternion(-0.044116635, -0.11589996, -0.005152973, 0.9922673)
+bones/3/rotation = Quaternion(0.08525161, 0.000110691435, 0.00025768054, 0.99635947)
+bones/4/rotation = Quaternion(0.08525159, 0.00031471587, 0.00025117295, 0.99635947)
+bones/5/rotation = Quaternion(-0.08525154, -0.00021301095, -0.00026318396, 0.99635947)
+bones/6/rotation = Quaternion(0.05487465, 0.09533408, 0.0117318565, 0.9938625)
+bones/7/rotation = Quaternion(0.49680474, 0.5234057, 0.52926046, -0.44622287)
+bones/8/rotation = Quaternion(-0.03286657, 0.8223442, -0.56795704, 0.009728109)
+bones/9/rotation = Quaternion(0.16345567, -0.6753971, 0.1679881, 0.6992146)
+bones/31/rotation = Quaternion(0.5488582, -0.47239813, -0.47648618, -0.49855363)
+bones/32/rotation = Quaternion(0.084042825, 0.82381606, -0.5605104, -0.009600512)
+bones/33/rotation = Quaternion(0.2912804, 0.5458347, -0.2061133, 0.75811446)
+bones/55/rotation = Quaternion(-0.0008102301, 0.1394822, 0.98342544, -0.11583829)
+bones/56/rotation = Quaternion(0.019440472, 0.9775672, -0.1779957, 0.11091465)
+bones/57/rotation = Quaternion(-0.09553623, 0.7198855, -0.687461, 0.005931477)
+bones/60/rotation = Quaternion(0.00091101317, -0.09169311, 0.9872323, 0.13024606)
+bones/61/rotation = Quaternion(-0.044048637, 0.92580116, -0.12147317, -0.35524103)
+bones/62/rotation = Quaternion(0.17159066, 0.63040894, -0.75706077, 0.00059219514)
+
+[node name="Controller" parent="Dummy" index="6" unique_id=66324600]
+script = ExtResource("2_vkueb")
+
 [node name="floor" type="StaticBody3D" parent="." unique_id=1232968778]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=1698416383]
@@ -49,7 +76,7 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=329526952]
 environment = SubResource("Environment_defw1")
 
-[node name="Knight" parent="." unique_id=1035956237 instance=ExtResource("1_7t88p")]
+[node name="Knight" parent="." unique_id=421687086 instance=ExtResource("1_7t88p")]
 
 [node name="Wall" type="StaticBody3D" parent="." unique_id=487731484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -5)
@@ -82,3 +109,6 @@ mesh = SubResource("BoxMesh_defw1")
 [node name="DebugKeys" type="Node" parent="." unique_id=656552803 node_paths=PackedStringArray("knight")]
 script = ExtResource("2_41f7g")
 knight = NodePath("../Knight")
+
+[editable path="Dummy"]
+[editable path="Dummy/Model/Knight"]

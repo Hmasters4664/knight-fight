@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="StanceData" format=3 uid="uid://5f8dv1x75i4f"]
+
+[ext_resource type="Script" uid="uid://bmldainvntgls" path="res://addons/melee_kit/stance_data.gd" id="1_61swc"]
+
+[resource]
+script = ExtResource("1_61swc")
+display_name = "Mace And Shield"
+metadata/_custom_type_script = "uid://bmldainvntgls"

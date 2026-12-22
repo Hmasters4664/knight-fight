@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StanceData" format=3 uid="uid://crah4u8l3sjhu"]
+
+[ext_resource type="Script" uid="uid://bmldainvntgls" path="res://addons/melee_kit/stance_data.gd" id="1_vl1o3"]
+
+[resource]
+script = ExtResource("1_vl1o3")
+idle = &"UAL1_Standard/Idle"
+walk = &"UAL1_Standard/Walk"
+run = &"UAL1_Standard/Jog_Fwd"
+strafe_f = &"UAL1_Standard/Walk"
+strafe_fl = &"LeftStrafe/mixamo_com"
+strafe_l = &"LeftStrafe/mixamo_com"
+strafe_bl = &"LeftStrafe/mixamo_com"
+strafe_b = &"RightStrafe/mixamo_com"
+strafe_br = &"RightStrafe/mixamo_com"
+strafe_r = &"RightStrafe/mixamo_com"
+strafe_fr = &"RightStrafe/mixamo_com"
+metadata/_custom_type_script = "uid://bmldainvntgls"

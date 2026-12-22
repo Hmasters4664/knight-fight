@@ -409,6 +409,15 @@ toggle_view={
 )]
 }
 
+[layer_names]
+
+3d_physics/layer_1="World"
+3d_physics/layer_2="Bodies"
+3d_physics/layer_3="Hitboxes"
+3d_physics/layer_4="Hurtboxes"
+3d_physics/layer_5="Lances"
+3d_physics/layer_6="Triggers"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

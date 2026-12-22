@@ -15,6 +15,7 @@ extends Node3D
 
 @export var handle_radius: float = 0.016
 @export var off_handle_radius: float = -1.0
+@export var strike_radius: float = 0.08       ## thickness of the hitting area, metres
 
 
 func grip() -> Node3D:
@@ -30,7 +31,7 @@ func off_radius() -> float:
 	return handle_radius if off_handle_radius < 0 else off_handle_radius
 
 ## The striking span in this item's own space: [base, tip], or empty if unmarked. tells the rest of the game which part of the weapon does the hitting. It lives on HeldItem, so every weapon and shield has it.
-func stiking_span() -> PackedVector3Array:
+func striking_span() -> PackedVector3Array:
 	var base := get_node_or_null(^"Base") as Node3D
 	var tip := get_node_or_null(^"Tip") as Node3D
 	if base == null or tip == null:

@@ -3,6 +3,10 @@ extends Node
 
 @export var animation_tree: AnimationTree
 @onready var body := get_parent() as Combatant
+@export var base_stance: StanceData
+
+var stance_switcher: StanceSwitcher
+var _own_tree := false
 
 
 var lock_blend := 0.0
@@ -24,3 +28,21 @@ func _update_animation(velocity: Vector3, strafing: bool, delta: float) -> void:
 
 func fire_action() -> void:
 	animation_tree.set("parameters/Action/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+
+## This knight's own copy of the tree, so changing clips for one knight
+## doesn't change them for every knight made from knight.tscn.
+func own_tree() -> AnimationNodeBlendTree:
+	if not _own_tree:
+		animation_tree.tree_root = animation_tree.tree_root.duplicate(true)
+		_own_tree = true
+	return animation_tree.tree_root as AnimationNodeBlendTree
+
+
+func set_stance(stance: StanceData) -> void:
+	if base_stance == null:
+		push_warning("Base stance is not set.")
+		return
+	if stance_switcher == null:
+		stance_switcher = StanceSwitcher.new(own_tree(), base_stance)
+	stance_switcher.apply(stance)

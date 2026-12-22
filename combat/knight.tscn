@@ -12,18 +12,30 @@
 [ext_resource type="AnimationLibrary" uid="uid://b2jme62q6f7o6" path="res://assets/characters/mixamo/strafe_ss.fbx" id="6_2ackc"]
 [ext_resource type="AnimationLibrary" uid="uid://dawvlxkn8jdxv" path="res://assets/characters/mixamo/walk_backwards.fbx" id="7_e3ag6"]
 [ext_resource type="Script" uid="uid://cb4rxux7o6k80" path="res://controllers/player_controller.gd" id="9_6rxaf"]
+[ext_resource type="AnimationLibrary" uid="uid://cnq7uemudftql" path="res://assets/characters/mixamo/great_sword run_forward.fbx" id="10_dr38o"]
+[ext_resource type="AnimationLibrary" uid="uid://d2isc47l10whe" path="res://assets/characters/mixamo/great_sword_blocking.fbx" id="11_jgj2d"]
 [ext_resource type="Script" uid="uid://ct3u1v4lb8odk" path="res://combat/components/health_component.gd" id="11_we8ym"]
 [ext_resource type="Script" uid="uid://bp8kkta8fy1k6" path="res://combat/components/stamina_component.gd" id="12_onmum"]
+[ext_resource type="AnimationLibrary" uid="uid://ck146msbydv4o" path="res://assets/characters/mixamo/great_sword_idle.fbx" id="12_sx1tm"]
+[ext_resource type="AnimationLibrary" uid="uid://5wnypduxl7ek" path="res://assets/characters/mixamo/great_sword_jump_attack.fbx" id="13_cw7nj"]
 [ext_resource type="Script" uid="uid://6y68qgk72uoo" path="res://controllers/animation_controller.gd" id="13_nmph3"]
 [ext_resource type="Script" uid="uid://m74qp62ol5n2" path="res://combat/components/movement_component.gd" id="13_yjqhj"]
 [ext_resource type="Script" uid="uid://cmkmsy3qmw1co" path="res://combat/state_machine.gd" id="14_er68s"]
+[ext_resource type="AnimationLibrary" uid="uid://dpixje541gjdm" path="res://assets/characters/mixamo/great_sword_slash.fbx" id="14_wv8p3"]
+[ext_resource type="AnimationLibrary" uid="uid://bvxg4o1vlelis" path="res://assets/characters/mixamo/great_sword_strafe_left.fbx" id="15_fwovm"]
 [ext_resource type="Script" uid="uid://x84dwel2frnf" path="res://combat/states/idle_state.gd" id="15_wo3yh"]
 [ext_resource type="Script" uid="uid://0xtpml2p6av4" path="res://combat/states/move_state.gd" id="16_dewii"]
+[ext_resource type="AnimationLibrary" uid="uid://dxkl5twxuqwpw" path="res://assets/characters/mixamo/great_sword_strafe_right.fbx" id="16_x1178"]
 [ext_resource type="Script" uid="uid://cbwgop83m88ts" path="res://combat/states/attack_state.gd" id="17_2gt7a"]
+[ext_resource type="AnimationLibrary" uid="uid://c0rdhs57fei4e" path="res://assets/characters/mixamo/great_sword_walk_backward.fbx" id="17_2w4b1"]
+[ext_resource type="AnimationLibrary" uid="uid://cfmijpojfniqp" path="res://assets/characters/mixamo/great_sword_walk_forward.fbx" id="18_hxsov"]
 [ext_resource type="Script" uid="uid://cx4upw3iipmxj" path="res://combat/states/block_state.gd" id="18_ivc2q"]
 [ext_resource type="Script" uid="uid://be630jsckebe6" path="res://combat/states/dodge_state.gd" id="19_qwjjn"]
 [ext_resource type="Script" uid="uid://iy7chjnr6hbp" path="res://combat/states/stagger_state.gd" id="20_e8v0p"]
 [ext_resource type="Script" uid="uid://khokxk62u60o" path="res://combat/states/dead_state.gd" id="21_hmyu5"]
+[ext_resource type="Resource" uid="uid://crah4u8l3sjhu" path="res://data/sword_shield_stance.tres" id="25_jgj2d"]
+[ext_resource type="Script" uid="uid://cqclgn0o3ev4y" path="res://addons/melee_kit/hurtbox.gd" id="35_sx1tm"]
+[ext_resource type="Script" uid="uid://cfb4g37sirevx" path="res://addons/melee_kit/strike_rig.gd" id="36_cw7nj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mkywb"]
 radius = 0.35
@@ -110,7 +122,7 @@ blend_point_6/name = &"RightStrafe_mixamo_com"
 triangles = PackedInt32Array(0, 1, 3, 0, 1, 4, 0, 2, 5, 0, 4, 5, 0, 2, 6, 0, 3, 6)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_mkywb"]
-graph_offset = Vector2(-493.02475, -242.6287)
+graph_offset = Vector2(-657.95996, -206.94122)
 nodes/output/position = Vector2(1088, -176)
 nodes/Locomotion/node = SubResource("AnimationNodeBlendSpace1D_2ackc")
 nodes/Locomotion/position = Vector2(-416, -432)
@@ -123,6 +135,10 @@ nodes/AttackTest/position = Vector2(-400, 288)
 nodes/LockOn/node = SubResource("AnimationNodeBlend2_7iyfr")
 nodes/LockOn/position = Vector2(176, -416)
 node_connections = [&"output", 0, &"Action", &"Action", 0, &"LockOn", &"Action", 1, &"AttackTest", &"LockOn", 0, &"Locomotion", &"LockOn", 1, &"Strafe"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sx1tm"]
+radius = 0.4
+height = 1.8
 
 [node name="Knight" type="CharacterBody3D" unique_id=1035956237]
 script = ExtResource("1_yjqhj")
@@ -143,15 +159,15 @@ shape = SubResource("CapsuleShape3D_mkywb")
 [node name="Knight" parent="Model" unique_id=676653382 instance=ExtResource("3_fgpfb")]
 
 [node name="GeneralSkeleton" parent="Model/Knight/Armature" parent_id_path=PackedInt32Array(676653382, 855730588) index="0" unique_id=1692474875]
-bones/1/position = Vector3(0.0044599557, 0.8739824, -0.08639161)
-bones/1/rotation = Quaternion(-0.046204243, -0.11588891, -0.005396811, 0.99217236)
-bones/3/rotation = Quaternion(0.08458792, 0.00011051762, 0.00025802452, 0.996416)
-bones/4/rotation = Quaternion(0.08458793, 0.00031417055, 0.00025154866, 0.9964159)
-bones/5/rotation = Quaternion(-0.08458784, -0.00021265287, -0.0002634704, 0.99641603)
-bones/6/rotation = Quaternion(0.06275246, 0.09542277, 0.010987405, 0.9933962)
-bones/7/rotation = Quaternion(0.49326664, 0.52464014, 0.52817696, -0.4499664)
-bones/8/rotation = Quaternion(-0.044022802, 0.8205355, -0.5698144, 0.00975986)
-bones/9/rotation = Quaternion(0.17073275, -0.6669309, 0.17133854, 0.704767)
+bones/1/position = Vector3(0.0021829044, 0.86888707, -0.08797155)
+bones/1/rotation = Quaternion(-0.035091653, -0.11594202, -0.004098826, 0.9926275)
+bones/3/rotation = Quaternion(0.09147088, 0.00011236632, 0.00025445712, 0.99580777)
+bones/4/rotation = Quaternion(0.09146325, 0.00031977604, 0.00024783748, 0.9958084)
+bones/5/rotation = Quaternion(-0.091463424, -0.00021638448, -0.00026065914, 0.99580836)
+bones/6/rotation = Quaternion(0.044197205, 0.09537694, 0.011361524, 0.9943948)
+bones/7/rotation = Quaternion(0.50319517, 0.5211239, 0.53118956, -0.4393885)
+bones/8/rotation = Quaternion(-0.012579866, 0.8257412, -0.5638262, 0.009657357)
+bones/9/rotation = Quaternion(0.15768938, -0.6887439, 0.16877781, 0.6872263)
 bones/10/rotation = Quaternion(0.09913024, 0.70686626, 0.0629003, 0.69753635)
 bones/11/rotation = Quaternion(0.6295969, -4.0978193e-08, -4.61936e-06, 0.77692205)
 bones/12/rotation = Quaternion(0.62334186, 2.9802322e-08, -4.261732e-06, 0.78194946)
@@ -169,9 +185,9 @@ bones/27/rotation = Quaternion(-0.123819165, 0.7195233, 0.2018354, 0.65285325)
 bones/28/rotation = Quaternion(0.18180694, 0.11012423, 0.060063303, 0.9753006)
 bones/29/rotation = Quaternion(0.5994299, 0.27396563, 0.19463211, 0.7264606)
 bones/30/scale = Vector3(1.0001454, 1.0004877, 1.0005833)
-bones/31/rotation = Quaternion(0.54539806, -0.473203, -0.47581834, -0.502212)
-bones/32/rotation = Quaternion(0.08997298, 0.8248117, -0.558121, -0.0095596425)
-bones/33/rotation = Quaternion(0.29229394, 0.5423274, -0.2047162, 0.76061594)
+bones/31/rotation = Quaternion(0.5551378, -0.4708964, -0.47767282, -0.49184066)
+bones/32/rotation = Quaternion(0.065649875, 0.8207525, -0.5674162, -0.009718786)
+bones/33/rotation = Quaternion(0.28810206, 0.5566207, -0.21041179, 0.750265)
 bones/34/rotation = Quaternion(0.12024976, -0.69903094, -0.056890074, 0.702609)
 bones/35/rotation = Quaternion(0.6295971, 3.7252903e-08, 4.172325e-06, 0.7769218)
 bones/36/rotation = Quaternion(0.62334144, 1.825392e-07, 4.470348e-06, 0.7819497)
@@ -192,16 +208,16 @@ bones/51/rotation = Quaternion(-0.12381923, -0.7195234, -0.2018356, 0.6528533)
 bones/52/rotation = Quaternion(0.18180703, -0.11012423, -0.060063303, 0.97530067)
 bones/53/rotation = Quaternion(0.5994302, -0.2739653, -0.19463223, 0.7264605)
 bones/54/scale = Vector3(1.0001454, 1.0004876, 1.0005835)
-bones/55/rotation = Quaternion(-0.000797519, 0.13054006, 0.9848647, -0.114018925)
-bones/56/rotation = Quaternion(0.018243516, 0.9794895, -0.16676679, 0.11160863)
-bones/57/rotation = Quaternion(-0.09524908, 0.7234386, -0.68376136, 0.005886043)
+bones/55/rotation = Quaternion(-0.0008362936, 0.1590762, 0.97999954, -0.11956228)
+bones/56/rotation = Quaternion(0.021501983, 0.9739044, -0.19752058, 0.10969801)
+bones/57/rotation = Quaternion(-0.09625919, 0.7140841, -0.69337827, 0.006679193)
 bones/58/rotation = Quaternion(4.664862e-08, 1, 5.9604645e-08, 2.7766912e-08)
-bones/60/rotation = Quaternion(0.0008713563, -0.101027064, 0.9870528, 0.124577604)
-bones/61/rotation = Quaternion(-0.038159672, 0.92728317, -0.105742484, -0.35708308)
-bones/62/rotation = Quaternion(0.17175397, 0.636787, -0.7516666, -0.0006637281)
+bones/60/rotation = Quaternion(0.0009765754, -0.071437545, 0.9876244, 0.13962017)
+bones/61/rotation = Quaternion(-0.054372426, 0.9223866, -0.14915207, -0.35213697)
+bones/62/rotation = Quaternion(0.17077741, 0.6188616, -0.7667054, 0.0028894397)
 bones/63/rotation = Quaternion(-6.703263e-08, 1, 8.940697e-08, 2.1454163e-09)
 
-[node name="Hands" type="Node3D" parent="Model" unique_id=537863695]
+[node name="Hands" type="Node3D" parent="." unique_id=537863695]
 script = ExtResource("4_dewii")
 metadata/_custom_type_script = "uid://docig105nu6de"
 
@@ -211,6 +227,15 @@ libraries/LeftStrafe = ExtResource("4_2ackc")
 libraries/RightStrafe = ExtResource("5_80kep")
 libraries/UAL1_Standard = ExtResource("4_e3ag6")
 libraries/UAL2_Standard = ExtResource("5_7iyfr")
+"libraries/great_sword run_forward" = ExtResource("10_dr38o")
+libraries/great_sword_blocking = ExtResource("11_jgj2d")
+libraries/great_sword_idle = ExtResource("12_sx1tm")
+libraries/great_sword_jump_attack = ExtResource("13_cw7nj")
+libraries/great_sword_slash = ExtResource("14_wv8p3")
+libraries/great_sword_strafe_left = ExtResource("15_fwovm")
+libraries/great_sword_strafe_right = ExtResource("16_x1178")
+libraries/great_sword_walk_backward = ExtResource("17_2w4b1")
+libraries/great_sword_walk_forward = ExtResource("18_hxsov")
 libraries/strafe_ss = ExtResource("6_2ackc")
 libraries/walk_backwards = ExtResource("7_e3ag6")
 
@@ -241,6 +266,7 @@ metadata/_custom_type_script = "uid://bp8kkta8fy1k6"
 [node name="AnimationController" type="Node" parent="." unique_id=1485967773 node_paths=PackedStringArray("animation_tree")]
 script = ExtResource("13_nmph3")
 animation_tree = NodePath("../AnimationTree")
+base_stance = ExtResource("25_jgj2d")
 metadata/_custom_type_script = "uid://6y68qgk72uoo"
 
 [node name="Movement" type="Node" parent="." unique_id=618269086]
@@ -272,5 +298,18 @@ script = ExtResource("20_e8v0p")
 
 [node name="Dead" type="Node" parent="StateMachine" unique_id=123185969]
 script = ExtResource("21_hmyu5")
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1730911650]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("35_sx1tm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1460742888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_sx1tm")
+
+[node name="Strikes" type="Node" parent="." unique_id=757824514]
+script = ExtResource("36_cw7nj")
 
 [editable path="Model/Knight"]

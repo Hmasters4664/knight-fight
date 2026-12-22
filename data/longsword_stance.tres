@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="StanceData" format=3 uid="uid://cgeuy8kvjgxbu"]
+
+[ext_resource type="Script" uid="uid://bmldainvntgls" path="res://addons/melee_kit/stance_data.gd" id="1_gwtfe"]
+
+[resource]
+script = ExtResource("1_gwtfe")
+display_name = "Long Sword"
+idle = &"great_sword_idle/mixamo_com"
+walk = &"great_sword_walk_forward/mixamo_com"
+run = &"great_sword run_forward/mixamo_com"
+strafe_f = &"great_sword_walk_forward/mixamo_com"
+strafe_fl = &"great_sword_strafe_left/mixamo_com"
+strafe_l = &"great_sword_strafe_left/mixamo_com"
+strafe_bl = &"great_sword_strafe_left/mixamo_com"
+strafe_b = &"great_sword_walk_backward/mixamo_com"
+strafe_br = &"great_sword_strafe_right/mixamo_com"
+strafe_r = &"great_sword_strafe_right/mixamo_com"
+strafe_fr = &"great_sword_strafe_right/mixamo_com"
+two_hands = true
+metadata/_custom_type_script = "uid://bmldainvntgls"

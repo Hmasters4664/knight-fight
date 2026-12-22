@@ -2,7 +2,7 @@ class_name WeaponData
 extends Resource
 
 
-enum Grip {ONE_HANDED_SHIELD, TWO_HANDED}
+enum Grip {ONE_HANDED_SHIELD, TWO_HANDED, DUAL_WIELD}
 @export var display_name: String = "Arming Sword"
 @export var grip: Grip = Grip.ONE_HANDED_SHIELD
 @export var mesh: PackedScene
@@ -26,3 +26,5 @@ var block_angle_degrees: float = 100.0
 @export var guard_damage_multiplier: float = 1.0
 @export_range(0.05, 0.5, 0.01, "suffix:s")
 var parry_window: float = 0.15
+@export var stance: StanceData
+@export var off_hand: PackedScene   ## a HeldItem for the other hand; empty = the shield rule

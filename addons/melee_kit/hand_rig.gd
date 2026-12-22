@@ -63,7 +63,7 @@ func _ready() -> void:
 ## Put items in the hands; null leaves a hand empty. A two-handed main item
 ## takes the other hand too, and off_scene is then ignored.	
 ## main_scene / off_scene are item scenes whose root uses held_item.gd.
-func hold(main_scene: PackedScene, off_scene: PackedScene = null) -> void:
+func hold(main_scene: PackedScene, off_scene: PackedScene = null, two_hands: bool = true) -> void:
 	# Empty both hands first.
 	clear()
 	# Get the data for the weapon hand and the other hand (null if setup failed).
@@ -76,7 +76,7 @@ func hold(main_scene: PackedScene, off_scene: PackedScene = null) -> void:
 	if main_scene:
 		main_item = _place(main_scene, _main_hand)
 	# Two-handed weapon: the other hand reaches to its OffGrip marker with IK.
-	if main_item and main_item.is_two_handed() and _off_hand:
+	if main_item and main_item.is_two_handed() and two_hands and _off_hand :
 		reach(_off_hand.side, main_item.off_grip(), main_item.off_radius())
 	# Otherwise put the off item (shield etc.) in the other hand.
 	elif off_scene and _off_hand:
