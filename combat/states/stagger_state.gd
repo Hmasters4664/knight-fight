@@ -7,6 +7,7 @@ var still := CombatIntent.new() # an empty intent: no movement input
 
 func enter(_msg: Dictionary = {}) -> void:
 	time_left = _msg.get("duration", duration)
+	combatant.animation.play_action(combatant.animation.hit_clip)
 
 func physics_update(_delta: float) -> void:
 	time_left -= _delta

@@ -18,11 +18,16 @@ var intent := CombatIntent.new()
 @onready var strikes: StrikeRig = $Strikes
 @onready var hurtbox: Hurtbox = $Hurtbox
 
+enum HitResult {CLEAN, BLOCKED, PARRIED}
+signal hit_resolved(result: HitResult, attacker: Combatant)
+
 func _ready() -> void:
 	hurtbox.hit_received.connect(_on_hit_received)
 	health.depleted.connect(func() -> void: state_machine.transition(&"Dead"))
+	stamina.exhausted.connect(_on_stamina_depleted)
 	if weapon:
 		equip(weapon)
+	
 
 func equip(new_weapon: WeaponData) -> void:
 	weapon = new_weapon
@@ -39,9 +44,53 @@ func _physics_process(delta: float) -> void:
 	animation._update_animation(velocity, intent.lock_on != null or intent.use_face_yaw, delta)
 
 
+## We were hit: work out the result, then apply what it costs.
 func _on_hit_received(from: Hitbox) -> void:
 	if state_machine.current_state.name == &"Dead":
 		return
-	health.take_damage(from.damage)
-	if health.hp > 0:
-		state_machine.transition(&"Stagger", {"duration": 0.4})
+	var attacker: Combatant = from.source as Combatant
+	var result := _resolve_hit(attacker)
+	match result:
+		HitResult.CLEAN:
+			health.take_damage(from.damage)
+			if health.hp > 0:
+				state_machine.transition(&"Stagger", {"duration": 0.4})
+		HitResult.BLOCKED:
+			var stamina_cost: float = from.damage * weapon.block_stamina_multiplier * attacker.weapon.guard_damage_multiplier
+			animation.play_action(animation.block_impact_clip)
+			stamina.drain(stamina_cost)
+		HitResult.PARRIED:
+			attacker.stagger(0.9)
+	print(HitResult.keys()[result])
+	hit_resolved.emit(result, attacker)
+
+
+## Is the attacker inside the angle this weapon can block
+func is_in_block_cone(attacker_position: Vector3) -> bool:
+	var to_attacker: Vector3 = attacker_position - global_position
+	to_attacker.y = 0.0
+	var player_facing := model.global_basis.z # the model faces +Z
+	player_facing.y = 0.0
+	var angle = rad_to_deg(player_facing.angle_to(to_attacker))
+	return angle <= weapon.block_angle_degrees * 0.5
+
+
+## Was it a clean hit, a block or a parry? Changes nothing itself.
+func _resolve_hit(attacker: Combatant) -> HitResult:
+	var block:= state_machine.current_state as BlockState
+	if block == null or not is_in_block_cone(attacker.global_position):
+		return HitResult.CLEAN
+	if block.in_parry_window():
+		return HitResult.PARRIED
+	return HitResult.BLOCKED
+
+
+## Knocks the knight off balance for a number of seconds.
+func stagger(duration: float) -> void:
+	if state_machine.current_state.name != &"Dead":
+		state_machine.transition(&"Stagger", {"duration": duration})
+
+## Out of stamina while blocking: the guard breaks.
+func _on_stamina_depleted() -> void:
+	if state_machine.current_state is BlockState:
+		stagger(1.2) # guard broken: long and punishable

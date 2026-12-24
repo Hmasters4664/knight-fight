@@ -1,6 +1,7 @@
 extends Node
 
 @export var knight: Combatant
+@export var dummy: Combatant
 
 const LOADOUTS: Array[WeaponData] = [
 	preload("res://data/sword_shield.tres"),
@@ -21,3 +22,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_2: knight.equip(LOADOUTS[1])
 		KEY_3: knight.equip(LOADOUTS[2])
 		KEY_4: knight.equip(LOADOUTS[3])
+		KEY_B: (dummy.controller as IdleController).hold_block = not (dummy.controller as IdleController).hold_block
+		KEY_N: (dummy.controller as IdleController).attack_every = 0.0 if (dummy.controller as IdleController).attack_every > 0.0 else 2.0

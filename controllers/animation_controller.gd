@@ -14,6 +14,12 @@ var lock_blend := 0.0
 @export var animation_player: AnimationPlayer
 var _action_clip: AnimationNodeAnimation
 
+
+@export var hit_clip: StringName           # stagger reaction
+@export var block_impact_clip: StringName  # shield takes a hit
+var blocking := false
+var _guard := 0.0
+
 func _ready() -> void:
 	# This knight's own copy of the tree (own_tree() is from Day 9), so changing
 	# the clip for one knight doesn't change it for every knight.
@@ -33,6 +39,10 @@ func _update_animation(velocity: Vector3, strafing: bool, delta: float) -> void:
 	# Fade smoothly between free movement and strafing.
 	lock_blend = move_toward(lock_blend, 1.0 if strafing else 0.0, delta * 5.0)
 	animation_tree.set("parameters/LockOn/blend_amount", lock_blend)
+
+	# Update the guard blend based on whether the character is blocking.
+	_guard = move_toward(_guard, 1.0 if blocking else 0.0, delta * 8.0)
+	animation_tree.set("parameters/Guard/blend_amount", _guard)
 		
 
 func play_action(clip: StringName, speed: float = 1.0) -> void:

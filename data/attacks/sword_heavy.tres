@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_heavy")
-animation = &"UAL2_Standard/Sword_Dash\""
+animation = &"UAL2_Standard/Sword_Dash"
 active_start = 0.03
 active_end = 0.27
 combo_window = 0.35

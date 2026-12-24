@@ -35,30 +35,33 @@ size = Vector3(4, 1, 4)
 [node name="Sandbox" type="Node3D" unique_id=1808228511]
 
 [node name="Dummy" parent="." unique_id=1035956237 instance=ExtResource("1_7t88p")]
-transform = Transform3D(-0.9917064, 0, -0.1285241, 0, 1, 0, 0.1285241, 0, -0.9917064, 0, 0, 5.002016)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.002016)
 
 [node name="GeneralSkeleton" parent="Dummy/Model/Knight/Armature" parent_id_path=PackedInt32Array(1035956237, 676653382, 855730588) index="0" unique_id=1692474875]
-bones/1/position = Vector3(0.0039043922, 0.8721294, -0.08681254)
-bones/1/rotation = Quaternion(-0.044116635, -0.11589996, -0.005152973, 0.9922673)
-bones/3/rotation = Quaternion(0.08525161, 0.000110691435, 0.00025768054, 0.99635947)
-bones/4/rotation = Quaternion(0.08525159, 0.00031471587, 0.00025117295, 0.99635947)
-bones/5/rotation = Quaternion(-0.08525154, -0.00021301095, -0.00026318396, 0.99635947)
-bones/6/rotation = Quaternion(0.05487465, 0.09533408, 0.0117318565, 0.9938625)
-bones/7/rotation = Quaternion(0.49680474, 0.5234057, 0.52926046, -0.44622287)
-bones/8/rotation = Quaternion(-0.03286657, 0.8223442, -0.56795704, 0.009728109)
-bones/9/rotation = Quaternion(0.16345567, -0.6753971, 0.1679881, 0.6992146)
-bones/31/rotation = Quaternion(0.5488582, -0.47239813, -0.47648618, -0.49855363)
-bones/32/rotation = Quaternion(0.084042825, 0.82381606, -0.5605104, -0.009600512)
-bones/33/rotation = Quaternion(0.2912804, 0.5458347, -0.2061133, 0.75811446)
-bones/55/rotation = Quaternion(-0.0008102301, 0.1394822, 0.98342544, -0.11583829)
-bones/56/rotation = Quaternion(0.019440472, 0.9775672, -0.1779957, 0.11091465)
-bones/57/rotation = Quaternion(-0.09553623, 0.7198855, -0.687461, 0.005931477)
-bones/60/rotation = Quaternion(0.00091101317, -0.09169311, 0.9872323, 0.13024606)
-bones/61/rotation = Quaternion(-0.044048637, 0.92580116, -0.12147317, -0.35524103)
-bones/62/rotation = Quaternion(0.17159066, 0.63040894, -0.75706077, 0.00059219514)
+bones/1/position = Vector3(-0.0021982843, 0.8762393, -0.08659599)
+bones/1/rotation = Quaternion(-0.046366125, -0.115888, -0.0054157134, 0.9921648)
+bones/3/rotation = Quaternion(0.09094317, 0.00011222807, 0.0002547253, 0.99585605)
+bones/4/rotation = Quaternion(0.09094309, 0.0003193772, 0.00024812305, 0.99585605)
+bones/5/rotation = Quaternion(-0.090958536, -0.00021610763, -0.00026087454, 0.9958547)
+bones/6/rotation = Quaternion(0.07857206, 0.09570476, 0.008156008, 0.99227047)
+bones/7/rotation = Quaternion(0.48788202, 0.5264803, 0.5265068, -0.45560992)
+bones/8/rotation = Quaternion(-0.06181488, 0.8177427, -0.5721711, 0.0098002935)
+bones/9/rotation = Quaternion(0.18973875, -0.65113974, 0.1828593, 0.71174353)
+bones/31/rotation = Quaternion(0.5401144, -0.4744018, -0.47477984, -0.50774354)
+bones/32/rotation = Quaternion(0.09104306, 0.8249917, -0.5576815, -0.00955194)
+bones/33/rotation = Quaternion(0.29247618, 0.541693, -0.2044635, 0.76106584)
+bones/55/rotation = Quaternion(-0.00080362073, 0.11733813, 0.9864235, -0.11489152)
+bones/56/rotation = Quaternion(0.015522288, 0.9832884, -0.14215943, 0.11266622)
+bones/57/rotation = Quaternion(-0.09807223, 0.7311728, -0.67503667, 0.00968032)
+bones/60/rotation = Quaternion(0.00078916945, -0.1091184, 0.9876043, 0.11282861)
+bones/61/rotation = Quaternion(-0.03082679, 0.92855453, -0.086183906, -0.35973397)
+bones/62/rotation = Quaternion(0.16939217, 0.6418242, -0.7479091, -0.00023786724)
 
-[node name="Controller" parent="Dummy" index="6" unique_id=66324600]
+[node name="Controller" parent="Dummy" index="6" unique_id=66324600 node_paths=PackedStringArray("face")]
 script = ExtResource("2_vkueb")
+hold_block = false
+attack_every = 0.0
+face = NodePath("../../Knight")
 
 [node name="floor" type="StaticBody3D" parent="." unique_id=1232968778]
 
@@ -106,9 +109,10 @@ shape = SubResource("BoxShape3D_7t88p")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 0)
 mesh = SubResource("BoxMesh_defw1")
 
-[node name="DebugKeys" type="Node" parent="." unique_id=656552803 node_paths=PackedStringArray("knight")]
+[node name="DebugKeys" type="Node" parent="." unique_id=656552803 node_paths=PackedStringArray("knight", "dummy")]
 script = ExtResource("2_41f7g")
 knight = NodePath("../Knight")
+dummy = NodePath("../Dummy")
 
 [editable path="Dummy"]
 [editable path="Dummy/Model/Knight"]
