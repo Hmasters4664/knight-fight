@@ -16,8 +16,8 @@ enum Grip {ONE_HANDED_SHIELD, TWO_HANDED, DUAL_WIELD}
 var reach: float = 1.2
 @export_range(0.5, 1.5, 0.05)
 var attack_speed: float = 1.0
-@export var combo: Array[StringName] = []
-@export var heavy_attack: StringName
+@export var combo: Array[AttackData] = []
+@export var heavy_attack: AttackData
 
 @export_group("Defense")
 @export_range(30.0, 180.0, 5.0, "suffix:°")

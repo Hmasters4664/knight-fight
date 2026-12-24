@@ -1,28 +1,80 @@
 extends State
 
-@export var duration: float = 0.8
-@export var active_start: float = 0.3
-@export var active_end: float = 0.48
+const BUFFER_FROM := 0.3   # presses before this point in a swing are ignored
 
-var time_passed: float = 0.0
-var _heavy: bool = false
+var _attack: AttackData
+var _combo_index := 0
+var _heavy := false
+var _elapsed := 0.0
+var _length := 1.0
+var _queued := false
 
 func enter(_msg: Dictionary = {}) -> void:
-	time_passed = 0.0
 	_heavy = _msg.get("heavy", false)
-	combatant.animation.fire_action()
+	_combo_index = 0
+	_start_attack()
 
+## Makes sure the weapon can't hit once the attack ends.
 func exit() -> void:
-	combatant.strikes.deactivate()  # always, even if we were interrupted
+	combatant.strikes.deactivate()
 
-func physics_update(_delta: float) -> void:
-	time_passed += _delta
-	# speed_mult 0 roots the knight, but he can still turn to aim the swing.
-	combatant.movement.move(combatant.intent, _delta, 0.0)
-	var weapon := combatant.weapon
-	if time_passed >= active_start and time_passed < active_end and not combatant.strikes.active:
-		combatant.strikes.activate(weapon.heavy_damage if _heavy else weapon.light_damage)
-	elif time_passed >= active_end and combatant.strikes.active:
-		combatant.strikes.deactivate()	
-	if time_passed >= duration:
+## Loads one swing's data, resets the clock and plays its clip.
+func _start_attack() -> void:
+	var weapon = combatant.weapon
+	_attack = weapon.heavy_attack if _heavy else weapon.combo[_combo_index]
+	_length = combatant.animation.clip_length(_attack.animation) / weapon.attack_speed
+	_elapsed = 0.0
+	_queued = false
+	combatant.strikes.deactivate()  # ensure strikes are off at the start of an attack
+	combatant.animation.play_action(_attack.animation, weapon.attack_speed)
+
+## Runs the swing: aim, lunge, hit, then chain the next hit or finish.
+func physics_update(delta: float) -> void:
+	_elapsed += delta
+	var progress := _elapsed / _length
+	var active := progress >= _attack.active_start and progress < _attack.active_end
+
+	# Aim during the wind-up only; lunge during the active window.
+	var intent := combatant.intent
+	if progress < _attack.active_start:
+		if intent.use_face_yaw:
+			combatant.model.rotation.y = intent.face_yaw   # first person: aim with the view
+		elif intent.move_dir != Vector3.ZERO:
+			combatant.movement.face_direction(intent.move_dir, delta)
+	combatant.movement.move_forward(_attack.lunge_speed if active else 0.0, delta)
+
+	_update_strikes(active)
+
+	# Buffer a light press for the next combo hit.
+	if not _heavy and intent.attack_light and progress >= BUFFER_FROM:
+		_queued = true
+
+	if _queued and progress >= _attack.combo_window and _try_next_hit():
+		return
+
+	if progress >= 1.0:
 		machine.transition(&"Idle")
+
+
+## Starts the next combo hit, if there is one and we can pay for it.
+func _try_next_hit() -> bool:
+	var weapon := combatant.weapon
+	if _combo_index + 1 >= weapon.combo.size():
+		return false
+	if not combatant.stamina.spend(weapon.stamina_light):
+		return false
+
+	_combo_index += 1
+	_start_attack()
+	return true
+
+# switches the weapon's hitbox on when the blade starts sweeping and off when it stops
+func _update_strikes(active: bool) -> void:
+
+	var strikes:= combatant.strikes
+	if active and not strikes.active:
+		var weapon := combatant.weapon
+		var base := weapon.heavy_damage if _heavy else weapon.light_damage
+		strikes.activate(roundi(base * _attack.damage_mult), _attack.hand, _attack.each_weapon_hits)
+	elif not active and strikes.active:
+		strikes.deactivate()

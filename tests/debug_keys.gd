@@ -6,6 +6,7 @@ const LOADOUTS: Array[WeaponData] = [
 	preload("res://data/sword_shield.tres"),
 	preload("res://data/mace_shield.tres"),
 	preload("res://data/longsword.tres"),
+	preload("res://data/twin_swords.tres")
 ]
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -19,3 +20,4 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_1: knight.equip(LOADOUTS[0])
 		KEY_2: knight.equip(LOADOUTS[1])
 		KEY_3: knight.equip(LOADOUTS[2])
+		KEY_4: knight.equip(LOADOUTS[3])

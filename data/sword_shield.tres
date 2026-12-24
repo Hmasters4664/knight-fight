@@ -1,13 +1,20 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ck6xyfjaaocp5"]
 
 [ext_resource type="PackedScene" uid="uid://bum36neo74qeo" path="res://combat/weapons/sword.tscn" id="1_0n2m8"]
+[ext_resource type="Script" uid="uid://codm3cfwreu31" path="res://combat/attack_data.gd" id="1_lr5pl"]
 [ext_resource type="Script" uid="uid://b7cwva4a3hwlk" path="res://combat/weapon_data.gd" id="1_nm5r7"]
+[ext_resource type="Resource" uid="uid://dgnxbiwlmriam" path="res://data/attacks/sword_1.tres" id="2_va46s"]
+[ext_resource type="Resource" uid="uid://bhl8geririfnm" path="res://data/attacks/sword_2.tres" id="3_g00wv"]
 [ext_resource type="Resource" uid="uid://crah4u8l3sjhu" path="res://data/sword_shield_stance.tres" id="3_g5bi4"]
+[ext_resource type="Resource" uid="uid://c8rgjvt88sbji" path="res://data/attacks/sword_3.tres" id="4_bwdtk"]
+[ext_resource type="Resource" uid="uid://dd7lu3wklru2j" path="res://data/attacks/shield_bash.tres" id="5_g00wv"]
+[ext_resource type="Resource" uid="uid://56egl0ueekjt" path="res://data/attacks/sword_heavy.tres" id="5_va46s"]
 
 [resource]
 script = ExtResource("1_nm5r7")
 mesh = ExtResource("1_0n2m8")
-combo = Array[StringName]([&"Sword_Regular_A", &"Sword_Regular_B", &"Sword_Regular_C"])
-heavy_attack = &"Sword_Dash"
+attack_speed = 0.8
+combo = Array[ExtResource("1_lr5pl")]([ExtResource("2_va46s"), ExtResource("3_g00wv"), ExtResource("4_bwdtk"), ExtResource("5_g00wv")])
+heavy_attack = ExtResource("5_va46s")
 stance = ExtResource("3_g5bi4")
 metadata/_custom_type_script = "uid://b7cwva4a3hwlk"

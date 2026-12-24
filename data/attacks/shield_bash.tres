@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://dd7lu3wklru2j"]
+
+[ext_resource type="Script" uid="uid://codm3cfwreu31" path="res://combat/attack_data.gd" id="1_62ngr"]
+
+[resource]
+script = ExtResource("1_62ngr")
+animation = &"UAL2_Standard/Shield_Dash"
+active_start = 0.06
+active_end = 0.7
+combo_window = 0.36
+damage_mult = 0.5
+hand = 1
+metadata/_custom_type_script = "uid://codm3cfwreu31"

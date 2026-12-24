@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://csb43ee0iu0ae"]
+
+[ext_resource type="Script" uid="uid://codm3cfwreu31" path="res://combat/attack_data.gd" id="1_fate7"]
+[ext_resource type="Resource" uid="uid://b54b1prsjpy7d" path="res://data/attacks/twin_1.tres" id="2_fate7"]
+[ext_resource type="Resource" uid="uid://bd2d3u3bkgvl8" path="res://data/attacks/twin_2.tres" id="3_kh7ao"]
+[ext_resource type="Resource" uid="uid://rq6ph8jslhit" path="res://data/attacks/twin_3.tres" id="4_dklk0"]
+[ext_resource type="Resource" uid="uid://56egl0ueekjt" path="res://data/attacks/sword_heavy.tres" id="5_xk464"]
+[ext_resource type="PackedScene" uid="uid://bum36neo74qeo" path="res://combat/weapons/sword.tscn" id="6_60yny"]
+[ext_resource type="Script" uid="uid://b7cwva4a3hwlk" path="res://combat/weapon_data.gd" id="7_r5olp"]
+[ext_resource type="Resource" uid="uid://crah4u8l3sjhu" path="res://data/sword_shield_stance.tres" id="8_ec72j"]
+
+[resource]
+script = ExtResource("7_r5olp")
+grip = 2
+mesh = ExtResource("6_60yny")
+combo = Array[ExtResource("1_fate7")]([ExtResource("2_fate7"), ExtResource("3_kh7ao"), ExtResource("4_dklk0")])
+heavy_attack = ExtResource("5_xk464")
+stance = ExtResource("8_ec72j")
+off_hand = ExtResource("6_60yny")
+metadata/_custom_type_script = "uid://b7cwva4a3hwlk"

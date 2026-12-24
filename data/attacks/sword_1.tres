@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://dgnxbiwlmriam"]
+
+[ext_resource type="Script" uid="uid://codm3cfwreu31" path="res://combat/attack_data.gd" id="1_1dkk8"]
+
+[resource]
+script = ExtResource("1_1dkk8")
+animation = &"UAL2_Standard/Sword_Regular_A"
+active_start = 0.38
+active_end = 0.7
+combo_window = 0.78
+metadata/_custom_type_script = "uid://codm3cfwreu31"

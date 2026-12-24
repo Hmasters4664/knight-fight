@@ -11,6 +11,15 @@ var _own_tree := false
 
 var lock_blend := 0.0
 
+@export var animation_player: AnimationPlayer
+var _action_clip: AnimationNodeAnimation
+
+func _ready() -> void:
+	# This knight's own copy of the tree (own_tree() is from Day 9), so changing
+	# the clip for one knight doesn't change it for every knight.
+	var root: AnimationNodeBlendTree = own_tree()
+	_action_clip = root.get_node(&"ActionClip") as AnimationNodeAnimation
+
 func _update_animation(velocity: Vector3, strafing: bool, delta: float) -> void:
 	var flat := Vector3(velocity.x, 0.0, velocity.z)
 
@@ -26,7 +35,9 @@ func _update_animation(velocity: Vector3, strafing: bool, delta: float) -> void:
 	animation_tree.set("parameters/LockOn/blend_amount", lock_blend)
 		
 
-func fire_action() -> void:
+func play_action(clip: StringName, speed: float = 1.0) -> void:
+	_action_clip.animation = clip
+	animation_tree.set("parameters/ActionSpeed/scale", speed)
 	animation_tree.set("parameters/Action/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 
@@ -46,3 +57,7 @@ func set_stance(stance: StanceData) -> void:
 	if stance_switcher == null:
 		stance_switcher = StanceSwitcher.new(own_tree(), base_stance)
 	stance_switcher.apply(stance)
+
+
+func clip_length(clip: StringName) -> float:
+	return animation_player.get_animation(clip).length
