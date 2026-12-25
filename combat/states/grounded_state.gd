@@ -15,7 +15,7 @@ func try_start_action() -> bool:
 		if combatant.stamina.spend(cost):
 			machine.transition(&"Attack", {"heavy": intent.attack_heavy})
 			return true
-	if intent.dodge:
+	if intent.dodge and combatant.stamina.spend(20.0):
 		machine.transition(&"Dodge")
 		return true
 	if intent.block:

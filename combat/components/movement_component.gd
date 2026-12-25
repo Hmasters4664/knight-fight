@@ -38,9 +38,15 @@ func face_towards(target: Vector3, delta: float) -> void:
 
 
 func move_forward(speed: float, delta: float) -> void:
+	move_direction(body.model.global_basis.z.normalized(), speed, delta)
+	
+
+
+
+func move_direction(dir: Vector3, speed: float, delta: float) -> void:
 	if not body.is_on_floor():
 		body.velocity.y -= gravity * delta
-	var forward := body.model.global_basis.z.normalized()  # the model faces +Z
-	body.velocity.x = forward.x * speed
-	body.velocity.z = forward.z * speed
+	body.velocity.x = dir.x * speed
+	body.velocity.z = dir.z * speed
+
 	body.move_and_slide()

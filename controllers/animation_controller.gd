@@ -20,6 +20,8 @@ var _action_clip: AnimationNodeAnimation
 var blocking := false
 var _guard := 0.0
 
+@export var dodge_clip: StringName
+
 func _ready() -> void:
 	# This knight's own copy of the tree (own_tree() is from Day 9), so changing
 	# the clip for one knight doesn't change it for every knight.

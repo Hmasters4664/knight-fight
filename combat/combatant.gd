@@ -25,6 +25,7 @@ func _ready() -> void:
 	hurtbox.hit_received.connect(_on_hit_received)
 	health.depleted.connect(func() -> void: state_machine.transition(&"Dead"))
 	stamina.exhausted.connect(_on_stamina_depleted)
+	add_to_group(&"combatants")
 	if weapon:
 		equip(weapon)
 	
@@ -94,3 +95,8 @@ func stagger(duration: float) -> void:
 func _on_stamina_depleted() -> void:
 	if state_machine.current_state is BlockState:
 		stagger(1.2) # guard broken: long and punishable
+
+
+## True while the knight can still fight.
+func is_alive() -> bool:
+	return state_machine.current_state.name != &"Dead"

@@ -3,7 +3,13 @@ extends Controller
 
 const CAMERA_RIG := preload("res://controllers/camera_rig.tscn")
 
-var camera_pivot: Node3D
+const LOCK_RANGE := 15.0
+const LOCK_BREAK_RANGE := 20.0
+const LOCK_CONE_DEG := 60.0
+
+var _target: Combatant = null
+
+var camera_pivot: CameraRig
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super() # runs Controller._ready, which sets combatant
@@ -11,6 +17,10 @@ func _ready() -> void:
 	camera_pivot.position = Vector3(0.0, 1.6, 0.0)
 	# The parent is still setting up, so add the child at the end of the frame.
 	combatant.add_child.call_deferred(camera_pivot)
+	camera_pivot.flicked.connect(func(dir: int) -> void:
+		var next := _find_target(dir)
+		if next:
+			_set_target(next))
 
 
 func update_intent(_intent: CombatIntent, _delta: float) -> void:
@@ -31,3 +41,80 @@ func update_intent(_intent: CombatIntent, _delta: float) -> void:
 	if _intent.use_face_yaw:
 		# The pivot looks along -Z and the model faces +Z: add half a turn.
 		_intent.face_yaw = camera_pivot.global_rotation.y + PI
+
+	if Input.is_action_just_pressed("lock_on"):
+		_set_target(null if _target else _find_target())
+	elif _target and Input.is_action_just_pressed("next_lock"):	
+		_set_target(_next_target())
+	if _target and (not _target.is_alive() or _target.global_position.distance_to(combatant.global_position) > LOCK_BREAK_RANGE):
+		_set_target(null)
+	_intent.lock_on = _target
+
+
+## Picks the best enemy to lock on to: close, and near the middle of the view.
+## side: 1 = only to the right, -1 = only to the left, 0 = anywhere in front.
+func _find_target(side: int = 0) -> Combatant:
+	var camera_forward := -camera_pivot.global_basis.z
+	camera_forward.y = 0.0
+	var best : Combatant = null
+	var best_score := INF
+	for node in get_tree().get_nodes_in_group(&"combatants"):
+		var _combatant := node as Combatant
+		if _combatant == combatant or _combatant == _target or not _combatant.is_alive() or _combatant.team_id == combatant.team_id:
+			continue
+		var to := _combatant.global_position - combatant.global_position
+		to.y = 0.0
+		var distance := to.length()
+		if distance > LOCK_RANGE:
+			continue
+		var angle := rad_to_deg(camera_forward.angle_to(to))
+		if side == 0 and angle > LOCK_CONE_DEG:
+			continue
+		# The cross product's y tells left from right: negative means right.
+		var is_right := camera_forward.cross(to).y < 0.0
+		if side == 1 and not is_right or side == -1 and is_right:
+			continue
+
+		var score := distance + angle * 0.1 # prefer close and central
+		if score < best_score:
+			best_score = score
+			best = _combatant
+	return best
+
+## Changes the lock-on target, for us and the camera. null = no target.
+func _set_target(t: Combatant) -> void:
+	_target = t
+	camera_pivot.lock_target = t
+
+
+
+## The next enemy to the right of the current target, all the way round.
+## If there's nobody else, it stays on the current one. Never returns null.
+func _next_target() -> Combatant:
+	var from := _flat_to(_target)
+	var best: Combatant = _target   # nobody else found = keep this one
+	var best_turn := INF
+	for node in get_tree().get_nodes_in_group(&"combatants"):
+		var c := node as Combatant
+		if c == _target or not _can_target(c):
+			continue
+		var to := _flat_to(c)
+		# How far we'd turn right to face him: 0 to a full circle (TAU).
+		var turn := wrapf(atan2(from.x, from.z) - atan2(to.x, to.z), 0.0, TAU)
+		if turn < best_turn:
+			best_turn = turn
+			best = c
+	return best
+
+
+## The flat direction and distance from us to a knight.
+func _flat_to(c: Combatant) -> Vector3:
+	var to := c.global_position - combatant.global_position
+	to.y = 0.0
+	return to
+
+
+## Can we lock on to this knight? He must be a living enemy in range.
+func _can_target(c: Combatant) -> bool:
+	return c != combatant and c.is_alive() and c.team_id != combatant.team_id \
+			and _flat_to(c).length() <= LOCK_RANGE

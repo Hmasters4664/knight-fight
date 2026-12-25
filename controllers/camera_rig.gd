@@ -1,3 +1,4 @@
+class_name CameraRig
 extends Node3D
 
 @export var mouse_sensitivity: float = 0.003
@@ -15,6 +16,20 @@ var first_person: bool = false
 
 @onready var arm: SpringArm3D = $SpringArm3D
 @onready var camera: Camera3D = $SpringArm3D/Camera3D
+
+signal flicked(direction: int ) # -1 = left, +1 = right
+
+
+const FLICK_PIXELS := 150.0
+
+@export var lock_free_time: float = 1.2      # seconds without looking around before the view swings back
+@export var lock_follow_speed: float = 4.0   # how fast it swings back; 0 = never
+var _look_idle := 0.0   # seconds since you last moved the camera
+var lock_target : Node3D = null:
+	set(value):
+		lock_target = value
+		_look_idle = INF
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -47,6 +62,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotation.y -= event.relative.x * mouse_sensitivity
 		_add_pitch(-event.relative.y * mouse_sensitivity)
+		_look_idle = 0.0
+
 	elif event.is_action_pressed("pause"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
@@ -63,7 +80,26 @@ func _add_pitch(amount: float) -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+## Turns the camera with the gamepad stick, then lets the lock steer it.
 func _process(delta: float) -> void:
 	var look := Input.get_vector("look_left", "look_right", "look_up", "look_down")
-	rotation.y -= look.x * stick_sensitivity * delta
-	_add_pitch(-look.y * stick_sensitivity * delta)
+	if look != Vector2.ZERO:
+		rotation.y -= look.x * stick_sensitivity * delta
+		_add_pitch(-look.y * stick_sensitivity * delta)
+		_look_idle = 0.0
+	_follow_lock(delta)
+
+## Swings the view back to the locked enemy once you've stopped looking around.
+func _follow_lock(delta: float) -> void:
+	_look_idle += delta
+	if lock_target == null or  _look_idle < lock_free_time:
+		return
+	var to_target: Vector3 = lock_target.global_position - global_position
+	# The pivot looks along -Z, so the yaw that points it at `to` is atan2(-x, -z)
+	var yaw := atan2(-to_target.x, -to_target.z)
+	rotation.y = lerp_angle(rotation.y, yaw, lock_follow_speed * delta)
+	if first_person:
+		# Also tilt to look at his chest, not over his head. _add_pitch keeps the limits.
+		var flat_distance : float = Vector2(to_target.x,to_target.z).length()
+		var pitch := atan2(to_target.y + 1.3, flat_distance)
+		_add_pitch(lerp_angle(arm.rotation.x, pitch, lock_follow_speed * delta) - arm.rotation.x)
