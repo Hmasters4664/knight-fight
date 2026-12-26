@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_61swc")
 display_name = "Mace And Shield"
+guard = &"UAL2_Standard/Idle_Shield"
 metadata/_custom_type_script = "uid://bmldainvntgls"

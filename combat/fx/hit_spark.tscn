@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://iqdbr4ns3jhd"]
+
+[ext_resource type="Script" uid="uid://cp1b3gnikoqal" path="res://combat/fx/hit_spark.gd" id="1_wfvu8"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1oeb8"]
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 3.0
+initial_velocity_max = 6.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfvu8"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_wfvu8"]
+material = SubResource("StandardMaterial3D_wfvu8")
+size = Vector2(0.05, 0.05)
+
+[node name="HitSpark" type="GPUParticles3D" unique_id=39349929]
+emitting = false
+amount = 24
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_1oeb8")
+draw_pass_1 = SubResource("QuadMesh_wfvu8")
+script = ExtResource("1_wfvu8")

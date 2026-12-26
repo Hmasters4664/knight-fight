@@ -14,6 +14,10 @@ var _head_hider: HeadHider
 
 var first_person: bool = false
 
+@export var max_shake_offset: float = 0.25   # metres
+@export var max_shake_roll_deg: float = 2.0
+var trauma := 0.0
+
 @onready var arm: SpringArm3D = $SpringArm3D
 @onready var camera: Camera3D = $SpringArm3D/Camera3D
 
@@ -33,6 +37,7 @@ var lock_target : Node3D = null:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	add_to_group(&"camera_rig")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	# Don't let the arm collide with our own knight's capsule.
 	var body := get_parent() as CollisionObject3D
@@ -82,6 +87,7 @@ func _add_pitch(amount: float) -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 ## Turns the camera with the gamepad stick, then lets the lock steer it.
 func _process(delta: float) -> void:
+	_update_shake(delta)
 	var look := Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	if look != Vector2.ZERO:
 		rotation.y -= look.x * stick_sensitivity * delta
@@ -103,3 +109,22 @@ func _follow_lock(delta: float) -> void:
 		var flat_distance : float = Vector2(to_target.x,to_target.z).length()
 		var pitch := atan2(to_target.y + 1.3, flat_distance)
 		_add_pitch(lerp_angle(arm.rotation.x, pitch, lock_follow_speed * delta) - arm.rotation.x)
+
+
+
+## Adds camera shake. 1.0 is the strongest.
+func add_trauma(amount: float) -> void:
+	trauma = minf(trauma + amount, 1.0)
+
+
+
+## Shakes the camera and lets the shake fade out.
+func _update_shake(delta: float) -> void:
+	trauma = maxf(trauma - delta * 1.5, 0.0)
+	var shake = pow(trauma, 2)
+	if first_person:
+		shake *= 0.4
+	
+	camera.h_offset = max_shake_offset * shake * randf_range(-1.0, 1.0)
+	camera.v_offset = max_shake_offset * shake * randf_range(-1.0, 1.0)
+	camera.rotation.z = deg_to_rad(max_shake_roll_deg) * shake * randf_range(-1.0, 1.0)

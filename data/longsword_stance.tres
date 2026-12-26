@@ -16,5 +16,6 @@ strafe_b = &"great_sword_walk_backward/mixamo_com"
 strafe_br = &"great_sword_strafe_right/mixamo_com"
 strafe_r = &"great_sword_strafe_right/mixamo_com"
 strafe_fr = &"great_sword_strafe_right/mixamo_com"
+guard = &"great_sword_blocking/mixamo_com"
 two_hands = true
 metadata/_custom_type_script = "uid://bmldainvntgls"
