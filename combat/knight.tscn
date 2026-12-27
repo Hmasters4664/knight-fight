@@ -280,11 +280,11 @@ script = ExtResource("11_we8ym")
 script = ExtResource("12_onmum")
 metadata/_custom_type_script = "uid://bp8kkta8fy1k6"
 
-[node name="AnimationController" type="Node" parent="." unique_id=1485967773 node_paths=PackedStringArray("animation_tree", "animation_player")]
+[node name="AnimationController" type="Node" parent="." unique_id=1485967773 node_paths=PackedStringArray("anim_tree", "anim_player")]
 script = ExtResource("13_nmph3")
-animation_tree = NodePath("../AnimationTree")
+anim_tree = NodePath("../AnimationTree")
 base_stance = ExtResource("25_jgj2d")
-animation_player = NodePath("../AnimationPlayer")
+anim_player = NodePath("../AnimationPlayer")
 hit_clip = &"UAL1_Standard/Hit_Chest"
 block_impact_clip = &"UAL2_Standard/Idle_Shield_Break"
 dodge_clip = &"UAL1_Standard/Roll"

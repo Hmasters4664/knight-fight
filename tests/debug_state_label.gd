@@ -15,7 +15,7 @@ func _ready() -> void:
 		_state = to
 		_refresh()
 	)
-	stamina_component.stamina_changed.connect(func(current: float, max: float) -> void:
+	stamina_component.changed.connect(func(current: float, max: float) -> void:
 		_stamina = current
 		_refresh()
 	)

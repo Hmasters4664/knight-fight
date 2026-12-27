@@ -13,7 +13,7 @@ const ACTIONS: Array[StringName] = [
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	print("input test ready")
-	health.health_changed.connect(_on_health_changed)
+	health.changed.connect(_on_health_changed)
 	health.died.connect(_on_died)
 
 

@@ -20,7 +20,7 @@ var lock_blend := 0.0
 
 
 # Updates the animation based on the current movement speed.
-#func _update_animation() -> void:
+#func update_locomotion() -> void:
 #	var speed := Vector2(velocity.x, velocity.z).length()
 #	var animation: StringName = &"UAL1_Standard/Idle"
 #	if speed > 5.0:
@@ -32,7 +32,7 @@ var lock_blend := 0.0
 #		animation_player.play(animation, 0.2)
 
 
-func _update_animation(delta: float) -> void:
+func update_locomotion(delta: float) -> void:
 	var flat := Vector3(velocity.x, 0.0, velocity.z)
 
 	# Speed drives the 1D locomotion blend.
@@ -79,4 +79,4 @@ func _physics_process(delta: float) -> void:
 
 
 	move_and_slide()
-	_update_animation(delta)
+	update_locomotion(delta)

@@ -37,8 +37,8 @@ func physics_update(delta: float) -> void:
 	# Aim during the wind-up only; lunge during the active window.
 	var intent := combatant.intent
 	if progress < _attack.active_start:
-		if intent.lock_on:
-			combatant.movement.face_towards(intent.lock_on.global_position, delta *2.0)
+		if intent.lock_target:
+			combatant.movement.face_towards(intent.lock_target.global_position, delta *2.0)
 		elif intent.use_face_yaw:
 			combatant.model.rotation.y = intent.face_yaw   # first person: aim with the view
 		elif intent.move_dir != Vector3.ZERO:
@@ -63,7 +63,7 @@ func _try_next_hit() -> bool:
 	var weapon := combatant.weapon
 	if _combo_index + 1 >= weapon.combo.size():
 		return false
-	if not combatant.stamina.spend(weapon.stamina_light):
+	if not combatant.stamina.try_spend(weapon.stamina_light):
 		return false
 
 	_combo_index += 1

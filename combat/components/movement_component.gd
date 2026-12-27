@@ -15,8 +15,8 @@ func move(intent: CombatIntent, delta: float, speed_mult: float = 1.0) -> void:
 	var speed := (run_speed if intent.sprint else walk_speed) * speed_mult
 	body.velocity.x = intent.move_dir.x * speed
 	body.velocity.z = intent.move_dir.z * speed
-	if intent.lock_on:
-		face_towards(intent.lock_on.global_position, delta)
+	if intent.lock_target:
+		face_towards(intent.lock_target.global_position, delta)
 	elif intent.move_dir != Vector3.ZERO:
 		face_direction(intent.move_dir, delta)
 

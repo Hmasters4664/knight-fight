@@ -11,7 +11,7 @@ var _timer := 0.0
 ## Drives the training dummy: block, face someone, or attack on a timer.
 func update_intent(intent: CombatIntent, delta: float) -> void:
 	intent.block = hold_block
-	intent.lock_on = face
+	intent.lock_target = face
 	intent.attack_light = false
 	if attack_every > 0.0:
 		_timer += delta

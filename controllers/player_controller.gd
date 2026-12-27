@@ -23,24 +23,24 @@ func _ready() -> void:
 			_set_target(next))
 
 
-func update_intent(_intent: CombatIntent, _delta: float) -> void:
+func update_intent(intent: CombatIntent, _delta: float) -> void:
 	if not camera_pivot.is_inside_tree():
 		return
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := camera_pivot.global_basis * Vector3(input.x, 0.0, input.y)
 	direction.y = 0.0
-	_intent.move_dir = direction.normalized()
-	_intent.sprint = Input.is_action_pressed("sprint")
-	_intent.attack_light = Input.is_action_just_pressed("attack_light")
-	_intent.attack_heavy = Input.is_action_just_pressed("attack_heavy")
-	_intent.block = Input.is_action_pressed("block")
-	_intent.dodge = Input.is_action_just_pressed("dodge")
+	intent.move_dir = direction.normalized()
+	intent.sprint = Input.is_action_pressed("sprint")
+	intent.attack_light = Input.is_action_just_pressed("attack_light")
+	intent.attack_heavy = Input.is_action_just_pressed("attack_heavy")
+	intent.block = Input.is_action_pressed("block")
+	intent.dodge = Input.is_action_just_pressed("dodge")
 
 	# First person: face where the camera looks.
-	_intent.use_face_yaw = camera_pivot.get("first_person") == true
-	if _intent.use_face_yaw:
+	intent.use_face_yaw = camera_pivot.get("first_person") == true
+	if intent.use_face_yaw:
 		# The pivot looks along -Z and the model faces +Z: add half a turn.
-		_intent.face_yaw = camera_pivot.global_rotation.y + PI
+		intent.face_yaw = camera_pivot.global_rotation.y + PI
 
 	if Input.is_action_just_pressed("lock_on"):
 		_set_target(null if _target else _find_target())
@@ -48,7 +48,7 @@ func update_intent(_intent: CombatIntent, _delta: float) -> void:
 		_set_target(_next_target())
 	if _target and (not _target.is_alive() or _target.global_position.distance_to(combatant.global_position) > LOCK_BREAK_RANGE):
 		_set_target(null)
-	_intent.lock_on = _target
+	intent.lock_target = _target
 
 
 ## Picks the best enemy to lock on to: close, and near the middle of the view.

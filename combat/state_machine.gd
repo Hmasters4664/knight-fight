@@ -3,7 +3,7 @@ extends Node
 
 signal state_changed(from: StringName, to: StringName)
 @export var initial_state: State
-var current_state: State
+var current: State
 
 
 # Called when the node enters the scene tree for the first time.
@@ -12,9 +12,9 @@ func _ready() -> void:
 		var state: State = child
 		state.combatant = get_parent() as Combatant
 		state.machine = self
-	current_state = initial_state
+	current = initial_state
 	# Wait until the Combatant's own _ready has run.
-	current_state.enter.call_deferred()
+	current.enter.call_deferred()
 
 
 func transition(to: StringName, msg: Dictionary = {}) -> void:
@@ -22,12 +22,12 @@ func transition(to: StringName, msg: Dictionary = {}) -> void:
 	if next == null:
 		push_error("State not found: %s" % to)
 		return
-	var from: StringName = current_state.name
-	current_state.exit()
-	current_state = next
-	current_state.enter(msg)
-	state_changed.emit(from, current_state.name)
+	var from: StringName = current.name
+	current.exit()
+	current = next
+	current.enter(msg)
+	state_changed.emit(from, current.name)
 
 func physics_update(delta: float) -> void:
-	if current_state != null:
-		current_state.physics_update(delta)
+	if current != null:
+		current.physics_update(delta)

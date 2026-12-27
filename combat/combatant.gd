@@ -24,7 +24,7 @@ signal hit_resolved(result: HitResult, attacker: Combatant)
 func _ready() -> void:
 	hurtbox.hit_received.connect(_on_hit_received)
 	health.depleted.connect(func() -> void: state_machine.transition(&"Dead"))
-	stamina.exhausted.connect(_on_stamina_depleted)
+	stamina.exhausted.connect(_on_stamina_exhausted)
 	add_to_group(&"combatants")
 	if weapon:
 		equip(weapon)
@@ -42,12 +42,12 @@ func equip(new_weapon: WeaponData) -> void:
 func _physics_process(delta: float) -> void:
 	controller.update_intent(intent, delta)
 	state_machine.physics_update(delta)
-	animation._update_animation(velocity, intent.lock_on != null or intent.use_face_yaw, delta)
+	animation.update_locomotion(velocity, intent.lock_target != null or intent.use_face_yaw, delta)
 
 
 ## We were hit: work out the result, then apply what it costs.
 func _on_hit_received(from: Hitbox) -> void:
-	if state_machine.current_state.name == &"Dead":
+	if state_machine.current.name == &"Dead":
 		return
 	var attacker: Combatant = from.source as Combatant
 	var result := _resolve_hit(attacker)
@@ -78,7 +78,7 @@ func is_in_block_cone(attacker_position: Vector3) -> bool:
 
 ## Was it a clean hit, a block or a parry? Changes nothing itself.
 func _resolve_hit(attacker: Combatant) -> HitResult:
-	var block:= state_machine.current_state as BlockState
+	var block:= state_machine.current as BlockState
 	if block == null or not is_in_block_cone(attacker.global_position):
 		return HitResult.CLEAN
 	if block.in_parry_window():
@@ -88,15 +88,15 @@ func _resolve_hit(attacker: Combatant) -> HitResult:
 
 ## Knocks the knight off balance for a number of seconds.
 func stagger(duration: float) -> void:
-	if state_machine.current_state.name != &"Dead":
+	if state_machine.current.name != &"Dead":
 		state_machine.transition(&"Stagger", {"duration": duration})
 
 ## Out of stamina while blocking: the guard breaks.
-func _on_stamina_depleted() -> void:
-	if state_machine.current_state is BlockState:
+func _on_stamina_exhausted() -> void:
+	if state_machine.current is BlockState:
 		stagger(1.2) # guard broken: long and punishable
 
 
 ## True while the knight can still fight.
 func is_alive() -> bool:
-	return state_machine.current_state.name != &"Dead"
+	return state_machine.current.name != &"Dead"

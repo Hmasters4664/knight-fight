@@ -1,7 +1,7 @@
 class_name AnimationController
 extends Node
 
-@export var animation_tree: AnimationTree
+@export var anim_tree: AnimationTree
 @onready var body := get_parent() as Combatant
 @export var base_stance: StanceData
 
@@ -11,7 +11,7 @@ var _own_tree := false
 
 var lock_blend := 0.0
 
-@export var animation_player: AnimationPlayer
+@export var anim_player: AnimationPlayer
 var _action_clip: AnimationNodeAnimation
 
 
@@ -28,38 +28,38 @@ func _ready() -> void:
 	var root: AnimationNodeBlendTree = own_tree()
 	_action_clip = root.get_node(&"ActionClip") as AnimationNodeAnimation
 
-func _update_animation(velocity: Vector3, strafing: bool, delta: float) -> void:
+func update_locomotion(velocity: Vector3, strafing: bool, delta: float) -> void:
 	var flat := Vector3(velocity.x, 0.0, velocity.z)
 
 	# Speed drives the 1D locomotion blend.
-	animation_tree.set("parameters/Locomotion/blend_position", flat.length())
+	anim_tree.set("parameters/Locomotion/blend_position", flat.length())
 
 	# Velocity in the model's own space drives the 2D strafe blend.
 	var local_velocity: Vector3 = body.model.global_basis.inverse() * flat
-	animation_tree.set("parameters/Strafe/blend_position", Vector2(-local_velocity.x, local_velocity.z))
+	anim_tree.set("parameters/Strafe/blend_position", Vector2(-local_velocity.x, local_velocity.z))
 
 	# Fade smoothly between free movement and strafing.
 	lock_blend = move_toward(lock_blend, 1.0 if strafing else 0.0, delta * 5.0)
-	animation_tree.set("parameters/LockOn/blend_amount", lock_blend)
+	anim_tree.set("parameters/LockOn/blend_amount", lock_blend)
 
 	# Update the guard blend based on whether the character is blocking.
 	_guard = move_toward(_guard, 1.0 if blocking else 0.0, delta * 8.0)
-	animation_tree.set("parameters/Guard/blend_amount", _guard)
+	anim_tree.set("parameters/Guard/blend_amount", _guard)
 		
 
 func play_action(clip: StringName, speed: float = 1.0) -> void:
 	_action_clip.animation = clip
-	animation_tree.set("parameters/ActionSpeed/scale", speed)
-	animation_tree.set("parameters/Action/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	anim_tree.set("parameters/ActionSpeed/scale", speed)
+	anim_tree.set("parameters/Action/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 
 ## This knight's own copy of the tree, so changing clips for one knight
 ## doesn't change them for every knight made from knight.tscn.
 func own_tree() -> AnimationNodeBlendTree:
 	if not _own_tree:
-		animation_tree.tree_root = animation_tree.tree_root.duplicate(true)
+		anim_tree.tree_root = anim_tree.tree_root.duplicate(true)
 		_own_tree = true
-	return animation_tree.tree_root as AnimationNodeBlendTree
+	return anim_tree.tree_root as AnimationNodeBlendTree
 
 
 func set_stance(stance: StanceData) -> void:
@@ -72,4 +72,4 @@ func set_stance(stance: StanceData) -> void:
 
 
 func clip_length(clip: StringName) -> float:
-	return animation_player.get_animation(clip).length
+	return anim_player.get_animation(clip).length

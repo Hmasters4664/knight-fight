@@ -1,7 +1,7 @@
 class_name HealthComponent
 extends Node
 
-signal health_changed(current: int, maximum: int)
+signal changed(current: int, maximum: int)
 signal depleted
 # Called when the node enters the scene tree for the first time.
 @export var max_hp: int = 100
@@ -17,7 +17,7 @@ func take_damage(amount: int) -> void:
 	if hp <= 0:
 		return
 	hp = maxi(hp - amount, 0)
-	health_changed.emit(hp, max_hp)
+	changed.emit(hp, max_hp)
 	if hp == 0:
 		depleted.emit()
 
@@ -30,4 +30,4 @@ func describe(grip: Grip) -> void:
 
 func reset() -> void:
 	hp = max_hp
-	health_changed.emit(hp, max_hp)
+	changed.emit(hp, max_hp)
