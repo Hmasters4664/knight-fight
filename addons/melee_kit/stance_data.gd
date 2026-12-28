@@ -33,6 +33,9 @@ const SLOTS: Array[StringName] = [
 @export_group("Hands")
 ## Keep the off hand on the weapon's OffGrip in this stance.
 @export var two_hands: bool = false
+@export_group("First person")
+## Lifts the arms into view while standing and moving. Attacks and blocks ignore it.
+@export_range(-30.0, 45.0, 1.0) var fp_arm_lift_deg: float = 15.0
 
 func clip(slot: StringName) -> StringName:
 	var value: StringName = get(slot)

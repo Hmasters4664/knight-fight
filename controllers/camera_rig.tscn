@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://rbfeq4ssadbg"]
 
 [ext_resource type="Script" uid="uid://cf3m6w16c7g4q" path="res://controllers/camera_rig.gd" id="1_kow6q"]
+[ext_resource type="Script" uid="uid://df8wgmvqskmto" path="res://player/view_stance.gd" id="2_s10yp"]
 
 [node name="CameraPivot" type="Node3D" unique_id=1610617610]
 script = ExtResource("1_kow6q")
@@ -12,3 +13,7 @@ margin = 0.2
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1997697661]
 current = true
+
+[node name="Stance" type="Node" parent="." unique_id=1100748445]
+script = ExtResource("2_s10yp")
+metadata/_custom_type_script = "uid://df8wgmvqskmto"

@@ -2,7 +2,7 @@ class_name WeaponData
 extends Resource
 
 
-enum Grip {ONE_HANDED_SHIELD, TWO_HANDED, DUAL_WIELD}
+enum Grip {ONE_HANDED_SHIELD, TWO_HANDED, DUAL_WIELD, ONE_HANDED}
 @export var display_name: String = "Arming Sword"
 @export var grip: Grip = Grip.ONE_HANDED_SHIELD
 @export var mesh: PackedScene

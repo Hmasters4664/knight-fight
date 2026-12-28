@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="StanceData" format=3 uid="uid://c8ji85he4g04k"]
+
+[ext_resource type="Script" uid="uid://bmldainvntgls" path="res://addons/melee_kit/stance_data.gd" id="1_6xotp"]
+
+[resource]
+script = ExtResource("1_6xotp")
+idle = &"UAL1_Standard/Idle"
+walk = &"UAL1_Standard/Walk"
+run = &"UAL1_Standard/Jog_Fwd"
+strafe_f = &"UAL1_Standard/Walk"
+strafe_fl = &"UAL1_Standard/Walk"
+strafe_l = &"UAL1_Standard/Walk"
+strafe_bl = &"UAL1_Standard/Walk"
+strafe_b = &"UAL1_Standard/Walk"
+strafe_br = &"UAL1_Standard/Walk"
+strafe_r = &"UAL1_Standard/Walk"
+strafe_fr = &"UAL1_Standard/Walk"
+guard = &"UAL2_Standard/Idle_Shield"
+fp_arm_lift_deg = 5.0
+metadata/_custom_type_script = "uid://bmldainvntgls"

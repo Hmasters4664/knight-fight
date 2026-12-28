@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cf0xvlpm5cvaa"]
+
+[ext_resource type="PackedScene" uid="uid://bg7dkn6fypafx" path="res://combat/knight.tscn" id="1_oul6g"]
+[ext_resource type="Resource" uid="uid://cn3pw026uo60w" path="res://data/sword.tres" id="2_g1dw6"]
+[ext_resource type="Script" uid="uid://dcyfa0rurua1b" path="res://combat/components/crouch_component.gd" id="3_yw30f"]
+
+[node name="Player" unique_id=1035956237 instance=ExtResource("1_oul6g")]
+weapon = ExtResource("2_g1dw6")
+
+[node name="Label3D" parent="." index="0" unique_id=210284067]
+visible = false
+
+[node name="GeneralSkeleton" parent="Model/Knight/Armature" parent_id_path=PackedInt32Array(676653382, 855730588) index="0" unique_id=1692474875]
+bones/1/position = Vector3(0.005328679, 0.87693465, -0.08667287)
+bones/1/rotation = Quaternion(-0.04498479, -0.115895376, -0.005254378, 0.9922283)
+bones/3/rotation = Quaternion(0.09205789, 0.00011252403, 0.000254102, 0.9957537)
+bones/4/rotation = Quaternion(0.09206542, 0.000320296, 0.00024751746, 0.9957529)
+bones/5/rotation = Quaternion(-0.09206542, -0.00021670238, -0.00026040652, 0.99575293)
+bones/6/rotation = Quaternion(0.08051438, 0.095737785, 0.0077531086, 0.9921148)
+bones/7/rotation = Quaternion(0.48791063, 0.52647066, 0.5265157, -0.4555801)
+bones/8/rotation = Quaternion(-0.06108284, 0.8178555, -0.57208866, 0.00979892)
+bones/9/rotation = Quaternion(0.19181338, -0.65126264, 0.18514273, 0.7104835)
+bones/31/rotation = Quaternion(0.5401425, -0.47439557, -0.47478527, -0.50771433)
+bones/32/rotation = Quaternion(0.08973107, 0.8247711, -0.5582201, -0.009561358)
+bones/33/rotation = Quaternion(0.2922526, 0.5424709, -0.2047733, 0.7605141)
+bones/55/rotation = Quaternion(-0.0007795237, 0.124395445, 0.9859539, -0.1114462)
+bones/56/rotation = Quaternion(0.016534965, 0.98198855, -0.15073106, 0.112717494)
+bones/57/rotation = Quaternion(-0.09449971, 0.72873425, -0.67821586, 0.006279219)
+bones/60/rotation = Quaternion(0.00081413635, -0.10757538, 0.9873594, 0.116397895)
+bones/61/rotation = Quaternion(-0.029819278, 0.92877936, -0.083572865, -0.35985455)
+bones/62/rotation = Quaternion(0.17150438, 0.6458784, -0.74392253, -0.0026020491)
+
+[node name="AnimationController" parent="." index="9" unique_id=1485967773]
+ready_arm = 1.0
+
+[node name="Crouch" type="Node" parent="." index="14" unique_id=60212078]
+script = ExtResource("3_yw30f")
+metadata/_custom_type_script = "uid://dcyfa0rurua1b"
+
+[editable path="Model/Knight"]

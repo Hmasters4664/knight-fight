@@ -35,6 +35,10 @@ func update_intent(intent: CombatIntent, _delta: float) -> void:
 	intent.attack_heavy = Input.is_action_just_pressed("attack_heavy")
 	intent.block = Input.is_action_pressed("block")
 	intent.dodge = Input.is_action_just_pressed("dodge")
+	intent.move_input = Vector2(input.x, -input.y)
+	intent.crouch_pressed = Input.is_action_just_pressed("crouch")
+	intent.lean = Input.get_axis("lean_left", "lean_right")	
+
 
 	# First person: face where the camera looks.
 	intent.use_face_yaw = camera_pivot.get("first_person") == true

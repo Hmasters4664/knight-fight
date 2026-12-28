@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b2cwp37u5tgxf"]
 
 [ext_resource type="PackedScene" uid="uid://bg7dkn6fypafx" path="res://combat/knight.tscn" id="1_7t88p"]
-[ext_resource type="Script" uid="uid://b7sb6jn5a2j7i" path="res://tests/debug_keys.gd" id="2_41f7g"]
 [ext_resource type="Script" uid="uid://dl3028thkcly3" path="res://controllers/idle_controller.gd" id="2_vkueb"]
 [ext_resource type="Script" uid="uid://cjuaf578vgs5x" path="res://combat/hit_feedback.gd" id="4_01p34"]
 [ext_resource type="AudioStream" uid="uid://d3o0f8cfe144" path="res://assets/audio/metal_hit_1.mp3" id="5_j07dt"]
@@ -47,24 +46,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.002016)
 team_id = 1
 
 [node name="GeneralSkeleton" parent="Dummy/Model/Knight/Armature" parent_id_path=PackedInt32Array(1035956237, 676653382, 855730588) index="0" unique_id=1692474875]
-bones/1/position = Vector3(0.005277013, 0.8762143, -0.08696799)
-bones/1/rotation = Quaternion(-0.042739276, -0.115907, -0.004992092, 0.99232763)
-bones/3/rotation = Quaternion(0.095557526, 0.00011342661, 0.00025224301, 0.9954239)
-bones/4/rotation = Quaternion(0.09555748, 0.00032312755, 0.00024557725, 0.9954239)
-bones/5/rotation = Quaternion(-0.09555741, -0.0002186111, -0.00025893142, 0.995424)
-bones/6/rotation = Quaternion(0.07901074, 0.09577841, 0.0072272564, 0.9922357)
-bones/7/rotation = Quaternion(0.48937744, 0.5259738, 0.5269731, -0.4540492)
-bones/8/rotation = Quaternion(-0.056263775, 0.81860125, -0.571516, 0.009789011)
-bones/9/rotation = Quaternion(0.19219252, -0.65408474, 0.18721564, 0.707238)
-bones/31/rotation = Quaternion(0.54158187, -0.47407243, -0.47507048, -0.50621396)
-bones/32/rotation = Quaternion(0.08438645, 0.82387286, -0.5603751, -0.009598224)
-bones/33/rotation = Quaternion(0.29133928, 0.545632, -0.2060326, 0.7582598)
-bones/55/rotation = Quaternion(-0.00078538497, 0.12982182, 0.9851588, -0.11228512)
-bones/56/rotation = Quaternion(0.017179757, 0.981091, -0.15662493, 0.112400964)
-bones/57/rotation = Quaternion(-0.09450735, 0.7269187, -0.6801605, 0.0062649995)
-bones/60/rotation = Quaternion(0.0008373862, -0.101692185, 0.98758566, 0.11971852)
-bones/61/rotation = Quaternion(-0.033184692, 0.9281857, -0.09244013, -0.35892215)
-bones/62/rotation = Quaternion(0.17141588, 0.6424352, -0.7469202, -0.0019418674)
+bones/1/position = Vector3(0.0052005504, 0.87676543, -0.08639716)
+bones/1/rotation = Quaternion(-0.04721568, -0.115883306, -0.0055149514, 0.99212474)
+bones/3/rotation = Quaternion(0.090358555, 0.00011203872, 0.00025503547, 0.99590933)
+bones/4/rotation = Quaternion(0.09035847, 0.0003189314, 0.00024846222, 0.9959093)
+bones/5/rotation = Quaternion(-0.0903585, -0.00021577951, -0.0002611234, 0.99590933)
+bones/6/rotation = Quaternion(0.07565068, 0.095670395, 0.008549862, 0.99249744)
+bones/7/rotation = Quaternion(0.4880404, 0.52642673, 0.5265563, -0.45544478)
+bones/8/rotation = Quaternion(-0.06117245, 0.81784165, -0.5720988, 0.009799008)
+bones/9/rotation = Quaternion(0.18709542, -0.65242213, 0.18078528, 0.7117987)
+bones/31/rotation = Quaternion(0.54026985, -0.47436708, -0.47481072, -0.50758183)
+bones/32/rotation = Quaternion(0.091598965, 0.8250856, -0.55745167, -0.009548074)
+bones/33/rotation = Quaternion(0.29257083, 0.541363, -0.20433202, 0.7612995)
+bones/55/rotation = Quaternion(-0.0007796101, 0.122035176, 0.98624736, -0.111458376)
+bones/56/rotation = Quaternion(0.01641703, 0.9821447, -0.14971873, 0.112724066)
+bones/57/rotation = Quaternion(-0.09465875, 0.7287243, -0.67820543, 0.0061749914)
+bones/60/rotation = Quaternion(0.0008094115, -0.1106388, 0.98710036, 0.11572106)
+bones/61/rotation = Quaternion(-0.029020667, 0.9289357, -0.08149238, -0.3599935)
+bones/62/rotation = Quaternion(0.17164156, 0.6464852, -0.74336326, -0.002679035)
 
 [node name="Controller" parent="Dummy" index="6" unique_id=66324600 node_paths=PackedStringArray("face")]
 script = ExtResource("2_vkueb")
@@ -77,24 +76,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6067715, 0, 5.002016)
 team_id = 1
 
 [node name="GeneralSkeleton" parent="Dummy2/Model/Knight/Armature" parent_id_path=PackedInt32Array(1065470665, 676653382, 855730588) index="0" unique_id=1692474875]
-bones/1/position = Vector3(0.005277013, 0.8762143, -0.08696799)
-bones/1/rotation = Quaternion(-0.042739276, -0.115907, -0.004992092, 0.99232763)
-bones/3/rotation = Quaternion(0.095557526, 0.00011342661, 0.00025224301, 0.9954239)
-bones/4/rotation = Quaternion(0.09555748, 0.00032312755, 0.00024557725, 0.9954239)
-bones/5/rotation = Quaternion(-0.09555741, -0.0002186111, -0.00025893142, 0.995424)
-bones/6/rotation = Quaternion(0.07901074, 0.09577841, 0.0072272564, 0.9922357)
-bones/7/rotation = Quaternion(0.48937744, 0.5259738, 0.5269731, -0.4540492)
-bones/8/rotation = Quaternion(-0.056263775, 0.81860125, -0.571516, 0.009789011)
-bones/9/rotation = Quaternion(0.19219252, -0.65408474, 0.18721564, 0.707238)
-bones/31/rotation = Quaternion(0.54158187, -0.47407243, -0.47507048, -0.50621396)
-bones/32/rotation = Quaternion(0.08438645, 0.82387286, -0.5603751, -0.009598224)
-bones/33/rotation = Quaternion(0.29133928, 0.545632, -0.2060326, 0.7582598)
-bones/55/rotation = Quaternion(-0.00078538497, 0.12982182, 0.9851588, -0.11228512)
-bones/56/rotation = Quaternion(0.017179757, 0.981091, -0.15662493, 0.112400964)
-bones/57/rotation = Quaternion(-0.09450735, 0.7269187, -0.6801605, 0.0062649995)
-bones/60/rotation = Quaternion(0.0008373862, -0.101692185, 0.98758566, 0.11971852)
-bones/61/rotation = Quaternion(-0.033184692, 0.9281857, -0.09244013, -0.35892215)
-bones/62/rotation = Quaternion(0.17141588, 0.6424352, -0.7469202, -0.0019418674)
+bones/1/position = Vector3(0.0052005504, 0.87676543, -0.08639716)
+bones/1/rotation = Quaternion(-0.04721568, -0.115883306, -0.0055149514, 0.99212474)
+bones/3/rotation = Quaternion(0.090358555, 0.00011203872, 0.00025503547, 0.99590933)
+bones/4/rotation = Quaternion(0.09035847, 0.0003189314, 0.00024846222, 0.9959093)
+bones/5/rotation = Quaternion(-0.0903585, -0.00021577951, -0.0002611234, 0.99590933)
+bones/6/rotation = Quaternion(0.07565068, 0.095670395, 0.008549862, 0.99249744)
+bones/7/rotation = Quaternion(0.4880404, 0.52642673, 0.5265563, -0.45544478)
+bones/8/rotation = Quaternion(-0.06117245, 0.81784165, -0.5720988, 0.009799008)
+bones/9/rotation = Quaternion(0.18709542, -0.65242213, 0.18078528, 0.7117987)
+bones/31/rotation = Quaternion(0.54026985, -0.47436708, -0.47481072, -0.50758183)
+bones/32/rotation = Quaternion(0.091598965, 0.8250856, -0.55745167, -0.009548074)
+bones/33/rotation = Quaternion(0.29257083, 0.541363, -0.20433202, 0.7612995)
+bones/55/rotation = Quaternion(-0.0007796101, 0.122035176, 0.98624736, -0.111458376)
+bones/56/rotation = Quaternion(0.01641703, 0.9821447, -0.14971873, 0.112724066)
+bones/57/rotation = Quaternion(-0.09465875, 0.7287243, -0.67820543, 0.0061749914)
+bones/60/rotation = Quaternion(0.0008094115, -0.1106388, 0.98710036, 0.11572106)
+bones/61/rotation = Quaternion(-0.029020667, 0.9289357, -0.08149238, -0.3599935)
+bones/62/rotation = Quaternion(0.17164156, 0.6464852, -0.74336326, -0.002679035)
 
 [node name="Controller" parent="Dummy2" index="6" unique_id=66324600 node_paths=PackedStringArray("face")]
 script = ExtResource("2_vkueb")
@@ -147,11 +146,6 @@ shape = SubResource("BoxShape3D_7t88p")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Platform" unique_id=1827956210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 0)
 mesh = SubResource("BoxMesh_defw1")
-
-[node name="DebugKeys" type="Node" parent="." unique_id=656552803 node_paths=PackedStringArray("knight", "dummy")]
-script = ExtResource("2_41f7g")
-knight = NodePath("../Knight")
-dummy = NodePath("../Dummy")
 
 [node name="Node" type="Node" parent="." unique_id=854022731]
 script = ExtResource("4_01p34")
