@@ -17,6 +17,8 @@ const PALM_HALF_THICKNESS := 0.015 # metres from the hand bones to the palm's sk
 # Which hand is the weapon hand.
 @export_enum("Right", "Left") var main_side: String = "Right"
 @export var palm_flip := false     ## tick only if items sit on the back of the hand
+@export var anim_player: AnimationPlayer   ## where Fist Clip lives
+@export var fist_clip: StringName  ## a clip with a closed fist: every grip uses its thumb
 
 # The item in the main hand (null = empty).
 var main_item: HeldItem
@@ -181,6 +183,7 @@ func _make_hand(side: String) -> _Hand:
 	# Finger pose and arm IK are skeleton modifiers, so they live under the skeleton.
 	# Create the finger-curling modifier for this hand.
 	hand.pose = GripPose.new()
+	hand.pose.thumb = _read_thumb(side)
 	skeleton.add_child(hand.pose)
 	# Old version of the IK setup, kept commented out (replaced by the code below).
 	##hand.ik = SkeletonIK3D.new()
@@ -210,6 +213,24 @@ func _make_hand(side: String) -> _Hand:
 
 	# Finished hand data, stored in _hands by _ready().
 	return hand
+
+
+## The thumb of one hand at the start of fist_clip. Empty = no clip set.
+func _read_thumb(side: String) -> Dictionary[int, Quaternion]:
+	var thumb: Dictionary[int, Quaternion] = {}
+	if anim_player == null or not anim_player.has_animation(fist_clip):
+		return thumb
+	var clip := anim_player.get_animation(fist_clip)
+	for track in clip.get_track_count():
+		if clip.track_get_type(track) != Animation.TYPE_ROTATION_3D:
+			continue
+		# A track's path ends in the bone's name, for example "%GeneralSkeleton:RightThumbDistal".
+		var bone_name := clip.track_get_path(track).get_concatenated_subnames()
+		if String(bone_name).begins_with(side + "Thumb"):
+			var bone := skeleton.find_bone(bone_name)
+			if bone != -1:
+				thumb[bone] = clip.rotation_track_interpolate(track, 0.0)
+	return thumb
 
 
 ## Measure where a handle sits in this hand, from the skeleton's rest pose:

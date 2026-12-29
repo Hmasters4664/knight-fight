@@ -25,6 +25,15 @@ var crouch := 0.0
 @export var dodge_clip: StringName
 @export_range(0.0, 1.0) var ready_arm: float = 0.0   ## 1 = the right arm holds the weapon up in view
 
+const UPPER_BODY: Array[String] = ["Spine", "Chest", "UpperChest", "Neck", "Head",
+	"LeftShoulder", "LeftUpperArm", "LeftLowerArm", "LeftHand",
+	"RightShoulder", "RightUpperArm", "RightLowerArm", "RightHand"]
+## Legs and the free hand. Without the hips, the clip can't carry the body along.
+const VAULT_BONES: Array[String] = [
+	"LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "LeftToes",
+	"RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes",
+	"LeftShoulder", "LeftUpperArm", "LeftLowerArm", "LeftHand"]
+
 func _ready() -> void:
 	# This knight's own copy of the tree (own_tree() is from Day 9), so changing
 	# the clip for one knight doesn't change it for every knight.
@@ -54,12 +63,17 @@ func update_locomotion(velocity: Vector3, strafing: bool, delta: float) -> void:
 	anim_tree.set("parameters/Ready/blend_amount", ready_arm)
 		
 
-func play_action(clip: StringName, speed: float = 1.0) -> void:
+## Plays a one-off clip. bones: only these may move; empty = the whole body.
+func play_action(clip: StringName, speed: float = 1.0, bones: Array[String] = []) -> void:
 	_action_clip.animation = clip
 	anim_tree.set("parameters/ActionSpeed/scale", speed)
 	anim_tree.set("parameters/Action/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	# Crouched, only the upper body acts. A dodge always takes the whole body.
-	_action.filter_enabled = crouch > 0.5 and clip != dodge_clip
+	if bones.is_empty() and crouch > 0.5 and clip != dodge_clip:
+		bones = UPPER_BODY
+	_action.filter_enabled = not bones.is_empty()
+	for bone: String in UPPER_BODY + VAULT_BONES:
+		_action.set_filter_path(NodePath("%GeneralSkeleton:" + bone), bone in bones)
 
 
 ## This knight's own copy of the tree, so changing clips for one knight

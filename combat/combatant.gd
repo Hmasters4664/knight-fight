@@ -17,9 +17,12 @@ var intent := CombatIntent.new()
 @onready var state_machine: StateMachine = $StateMachine
 @onready var strikes: StrikeRig = $Strikes
 @onready var hurtbox: Hurtbox = $Hurtbox
+@onready var sensor: SurfaceSensor = $Sensor
 
 enum HitResult {CLEAN, BLOCKED, PARRIED}
 signal hit_resolved(result: HitResult, attacker: Combatant)
+signal landed(fall_speed: float)   # m/s, at the moment of touching the ground
+var _hands_free := false
 
 func _ready() -> void:
 	hurtbox.hit_received.connect(_on_hit_received)
@@ -42,6 +45,7 @@ func equip(new_weapon: WeaponData) -> void:
 func _physics_process(delta: float) -> void:
 	controller.update_intent(intent, delta)
 	state_machine.physics_update(delta)
+	set_hands_free(state_machine.current.hands_free)
 	animation.update_locomotion(velocity, intent.lock_target != null or intent.use_face_yaw, delta)
 
 
@@ -100,3 +104,25 @@ func _on_stamina_exhausted() -> void:
 ## True while the knight can still fight.
 func is_alive() -> bool:
 	return state_machine.current.name != &"Dead"
+
+## The way the knight faces, flat along the ground.
+func facing() -> Vector3:
+	var ahead: Vector3 = model.global_basis.z
+	return Vector3(ahead.x, 0.0, ahead.z).normalized()
+
+
+## Undo the lean from climbing, but keep the direction.
+func stand_upright() -> void:
+	var ahead: Vector3 = model.basis.z
+	model.rotation = Vector3(0.0, atan2(ahead.x, ahead.z), 0.0)
+
+
+## Put the weapons away, or take them out again.
+func set_hands_free(on: bool) -> void:
+	if on == _hands_free:
+		return
+	_hands_free = on
+	if on:
+		hands.clear()
+	elif weapon:
+		equip(weapon)	

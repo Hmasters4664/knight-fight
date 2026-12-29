@@ -36,6 +36,8 @@ func update_intent(intent: CombatIntent, _delta: float) -> void:
 	intent.block = Input.is_action_pressed("block")
 	intent.dodge = Input.is_action_just_pressed("dodge")
 	intent.move_input = Vector2(input.x, -input.y)
+	intent.jump = Input.is_action_just_pressed("parkour")
+	intent.jump_held = Input.is_action_pressed("parkour")
 	intent.crouch_pressed = Input.is_action_just_pressed("crouch")
 	intent.lean = Input.get_axis("lean_left", "lean_right")	
 

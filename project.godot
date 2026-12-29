@@ -769,6 +769,7 @@ quick_load={
 3d_physics/layer_4="Hurtboxes"
 3d_physics/layer_5="Lances"
 3d_physics/layer_6="Triggers"
+3d_physics/layer_7="Climbable"
 
 [physics]
 
