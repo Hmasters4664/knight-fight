@@ -34,6 +34,10 @@ const VAULT_BONES: Array[String] = [
 	"RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes",
 	"LeftShoulder", "LeftUpperArm", "LeftLowerArm", "LeftHand"]
 
+
+var _climb_blend := 0.0
+var _climb_input := Vector2.ZERO	
+
 func _ready() -> void:
 	# This knight's own copy of the tree (own_tree() is from Day 9), so changing
 	# the clip for one knight doesn't change it for every knight.
@@ -96,3 +100,11 @@ func set_stance(stance: StanceData) -> void:
 
 func clip_length(clip: StringName) -> float:
 	return anim_player.get_animation(clip).length
+
+
+func update_climb(climbing: bool, input: Vector2, delta: float) -> void:
+	_climb_blend = move_toward(_climb_blend, 1.0 if climbing else 0.0, delta * 6.0)
+	_climb_input = _climb_input.move_toward(input, delta * 6.0)
+	anim_tree.set("parameters/Climbing/blend_amount", _climb_blend)
+	anim_tree.set("parameters/ClimbSpace/blend_position", _climb_input)
+

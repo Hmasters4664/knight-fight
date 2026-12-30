@@ -188,37 +188,49 @@ func set_head_hidden(on: bool) -> void:
 		_aim.active = on
 
 
-## Every frame in first person: keeps the camera at the eyes and aims the arms.
+## Every frame in first person: keeps the camera at the eyes, on the ground or a wall.
 func _update_first_person(delta: float) -> void:
 	if not first_person:
 		return
-	# Where are the eyes in this stance? Smoothed, so footsteps don't shake the view.
-	var target: Vector3 = EYE_REST
+	var state: State = _knight.state_machine.current
+	var on_wall: bool = state != null and state.hands_free
+	var ahead: Vector3 = _knight.model.basis.z
+	var body_yaw: float = atan2(ahead.x, ahead.z)
 
+	if on_wall:
+		# Look around, but not through your own back.
+		var middle: float = body_yaw + PI
+		rotation.y = middle + clampf(wrapf(rotation.y - middle, -PI, PI), -1.75, 1.75)
+
+	# Where are the eyes? Measured from the feet, along the way the body faces.
+	var target: Vector3 = EYE_REST
 	if _head_bone != -1:
-		var head : Vector3 = _skeleton.global_transform * _skeleton.get_bone_global_pose(_head_bone).origin
-		target = (_knight.model.to_local(head) + EYE_FROM_HEAD).clamp(EYE_MIN, EYE_MAX)
+		var head: Vector3 = _knight.to_local(
+				_skeleton.global_transform * _skeleton.get_bone_global_pose(_head_bone).origin)
+		target = Basis(Vector3.UP, body_yaw).inverse() * head
+		if on_wall:
+			target += Vector3(0.0, EYE_FROM_HEAD.y, 0.0)   # not forward, into the rock
+		else:
+			target = (target + EYE_FROM_HEAD).clamp(EYE_MIN, EYE_MAX)
 	_eye = _eye.lerp(target, 1.0 - exp(-eye_follow_speed * delta))
-	# The rig looks along -Z and the knight faces +Z: add half a turn.
-	position = Basis(Vector3.UP, rotation.y + PI) * _eye
+	# On a wall the eyes stay with the body; otherwise they turn with the view.
+	var eye_yaw: float = body_yaw if on_wall else rotation.y + PI
+	position = Basis(Vector3.UP, eye_yaw) * _eye
 
 	if _aim == null:
 		return
-	
-	# Lift the arms into view, but let attacks and blocks play as animated.
+	if on_wall:
+		_aim.pitch = 0.0
+		_lift = 0.0
+		return
 	var lift_deg := 15.0
 	if _knight.weapon and _knight.weapon.stance:
 		lift_deg = _knight.weapon.stance.fp_arm_lift_deg
-
-	var state: State = _knight.state_machine.current
 	var calm: bool = state != null and (state.name == &"Idle" or state.name == &"Move")
 	_lift = move_toward(_lift, deg_to_rad(lift_deg) if calm else 0.0, deg_to_rad(120.0) * delta)
-
-	# Looking down, turn the arms only half as far, so they stay on the shoulders.
 	var look: float = arm.rotation.x
 	if look < 0.0:
 		look *= 0.5
-
 	_aim.pitch = look + _lift
 
 

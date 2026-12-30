@@ -47,6 +47,12 @@ func _physics_process(delta: float) -> void:
 	state_machine.physics_update(delta)
 	set_hands_free(state_machine.current.hands_free)
 	animation.update_locomotion(velocity, intent.lock_target != null or intent.use_face_yaw, delta)
+	# Climb and Hang share ClimbSpace. Hanging only goes sideways, so y stays 0.
+	var state_name: StringName = state_machine.current.name
+	var climb_input: Vector2 = intent.move_input
+	if state_name == &"Hang":
+		climb_input.y = 0.0
+	animation.update_climb(state_name == &"Climb" or state_name == &"Hang", climb_input, delta)
 
 
 ## We were hit: work out the result, then apply what it costs.

@@ -47,7 +47,7 @@ func physics_update(delta: float) -> void:
 		return
 	if intent.jump:
 		if input.y < -0.3:
-			machine.transition(&"Air", {"push": _normal * 4.0})
+			machine.transition(&"Air", {"jump": true, "push": _normal * 4.0})
 			return
 		if body.stamina.try_spend(leap_cost):
 			_leap = 0.35

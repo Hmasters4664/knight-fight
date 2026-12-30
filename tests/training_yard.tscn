@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bbamt8ax6vpq1"]
 
 [ext_resource type="PackedScene" uid="uid://cf0xvlpm5cvaa" path="res://player/player.tscn" id="1_f8tmb"]
+[ext_resource type="Script" uid="uid://hux8pw76jvc4" path="res://world/cliff_maker.gd" id="2_1r35i"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p580a"]
 size = Vector3(50, 1, 50)
@@ -99,3 +100,9 @@ shape = SubResource("BoxShape3D_47a2i")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Beam" unique_id=1120531729]
 mesh = SubResource("BoxMesh_1sy00")
+
+[node name="Cliff" type="StaticBody3D" parent="." unique_id=1457014242]
+transform = Transform3D(-0.115277015, 0, 0.9933334, 0, 1, 0, -0.9933334, 0, -0.115277015, -25.310091, -0.3, 0)
+collision_layer = 65
+script = ExtResource("2_1r35i")
+roughness = 0.35
