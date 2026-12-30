@@ -149,6 +149,11 @@ blend_point_2/node = SubResource("AnimationNodeAnimation_2ackc")
 blend_point_2/pos = 6.5
 blend_point_2/name = &"UAL1_Standard_Jog_Fwd"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_slide"]
+animation = &"UAL2_Standard/Slide"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_slide"]
+
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ready"]
 filter_enabled = true
 filters = ["%GeneralSkeleton:Chest", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightShoulder", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:Spine", "%GeneralSkeleton:UpperChest"]
@@ -231,11 +236,15 @@ nodes/Ready/node = SubResource("AnimationNodeBlend2_ready")
 nodes/Ready/position = Vector2(540, -400)
 nodes/ReadyClip/node = SubResource("AnimationNodeAnimation_ready")
 nodes/ReadyClip/position = Vector2(300, -200)
+nodes/Sliding/node = SubResource("AnimationNodeBlend2_slide")
+nodes/Sliding/position = Vector2(420, -560)
+nodes/SlideClip/node = SubResource("AnimationNodeAnimation_slide")
+nodes/SlideClip/position = Vector2(180, -620)
 nodes/ClimbSpace/node = SubResource("AnimationNodeBlendSpace2D_nb8du")
 nodes/ClimbSpace/position = Vector2(-420, 320)
 nodes/Climbing/node = SubResource("AnimationNodeBlend2_ejcex")
 nodes/Climbing/position = Vector2(1460, -220)
-node_connections = [&"output", 0, &"Climbing", &"Action", 0, &"Guard", &"Action", 1, &"ActionSpeed", &"LockOn", 0, &"Locomotion", &"LockOn", 1, &"Strafe", &"ActionSpeed", 0, &"ActionClip", &"Guard", 0, &"Ready", &"Guard", 1, &"GuardClip", &"Crouch", 0, &"LockOn", &"Crouch", 1, &"CrouchMove", &"Ready", 0, &"Crouch", &"Ready", 1, &"ReadyClip", &"Climbing", 0, &"Action", &"Climbing", 1, &"ClimbSpace"]
+node_connections = [&"output", 0, &"Climbing", &"Action", 0, &"Guard", &"Action", 1, &"ActionSpeed", &"LockOn", 0, &"Locomotion", &"LockOn", 1, &"Strafe", &"ActionSpeed", 0, &"ActionClip", &"Guard", 0, &"Ready", &"Guard", 1, &"GuardClip", &"Crouch", 0, &"LockOn", &"Crouch", 1, &"CrouchMove", &"Ready", 0, &"Sliding", &"Sliding", 0, &"Crouch", &"Sliding", 1, &"SlideClip", &"Ready", 1, &"ReadyClip", &"Climbing", 0, &"Action", &"Climbing", 1, &"ClimbSpace"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sx1tm"]
 radius = 0.4
@@ -366,6 +375,7 @@ parameters/Guard/blend_amount = 0.0
 parameters/CrouchMove/blend_position = -0.002136767
 parameters/CrouchMove/observer = null
 parameters/Crouch/blend_amount = 0.0
+parameters/Sliding/blend_amount = 0.0
 parameters/Ready/blend_amount = 0.0
 parameters/ClimbSpace/blend_position = Vector2(0, 0.001904726)
 parameters/ClimbSpace/observer = null

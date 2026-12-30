@@ -21,6 +21,8 @@ var _action: AnimationNodeOneShot
 var blocking := false
 var _guard := 0.0
 var crouch := 0.0
+var sliding := false
+var slide := 0.0   # 0 = not sliding, 1 = fully down; the camera reads this
 
 @export var dodge_clip: StringName
 @export_range(0.0, 1.0) var ready_arm: float = 0.0   ## 1 = the right arm holds the weapon up in view
@@ -60,6 +62,10 @@ func update_locomotion(velocity: Vector3, strafing: bool, delta: float) -> void:
 	anim_tree.set("parameters/LockOn/blend_amount", lock_blend)
 	anim_tree.set("parameters/CrouchMove/blend_position", flat.length())
 	anim_tree.set("parameters/Crouch/blend_amount", crouch)
+
+	# Drop into the slide quickly, and come out of it into the crouch.
+	slide = move_toward(slide, 1.0 if sliding else 0.0, delta * 6.0)
+	anim_tree.set("parameters/Sliding/blend_amount", slide)
 
 	# Update the guard blend based on whether the character is blocking.
 	_guard = move_toward(_guard, 1.0 if blocking else 0.0, delta * 8.0)

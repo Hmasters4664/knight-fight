@@ -22,6 +22,10 @@ func try_start_action() -> bool:
 			machine.transition(&"Air", {"jump": true})
 		return true
 
+	if intent.crouch_pressed and intent.sprint and intent.move_dir != Vector3.ZERO:
+		machine.transition(&"Slide")
+		return true
+
 	if intent.dodge and combatant.stamina.try_spend(20.0):
 		machine.transition(&"Dodge")
 		return true

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bg7dkn6fypafx" path="res://combat/knight.tscn" id="1_oul6g"]
 [ext_resource type="Resource" uid="uid://cn3pw026uo60w" path="res://data/sword.tres" id="2_g1dw6"]
 [ext_resource type="Script" uid="uid://dcyfa0rurua1b" path="res://combat/components/crouch_component.gd" id="3_yw30f"]
+[ext_resource type="Script" path="res://combat/states/slide_state.gd" id="4_slide"]
 
 [node name="Player" unique_id=1035956237 instance=ExtResource("1_oul6g")]
 weapon = ExtResource("2_g1dw6")
@@ -32,6 +33,9 @@ bones/62/rotation = Quaternion(0.17150438, 0.6458784, -0.74392253, -0.0026020491
 
 [node name="AnimationController" parent="." index="9" unique_id=1485967773]
 ready_arm = 1.0
+
+[node name="Slide" type="Node" parent="StateMachine" index="11"]
+script = ExtResource("4_slide")
 
 [node name="Crouch" type="Node" parent="." index="14" unique_id=60212078]
 script = ExtResource("3_yw30f")

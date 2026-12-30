@@ -23,6 +23,7 @@ var _body_view: FirstPersonBody
 var _aim: ViewAim
 var _eye := EYE_REST
 var _lift := 0.0
+var aim_offset := 0.0   # radians, extra pitch for the arms; the slide uses it
 var _view_tween: Tween
 
 @export var mouse_sensitivity: float = 0.003
@@ -231,7 +232,7 @@ func _update_first_person(delta: float) -> void:
 	var look: float = arm.rotation.x
 	if look < 0.0:
 		look *= 0.5
-	_aim.pitch = look + _lift
+	_aim.pitch = look + _lift + aim_offset
 
 
 ## Makes a small dot in the middle of the screen, hidden until first person needs it.

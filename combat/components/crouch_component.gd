@@ -20,13 +20,10 @@ func _ready() -> void:
 		node.shape = node.shape.duplicate()
 		_shapes.append(node)
 
-## Reads the crouch key, then moves smoothly between the two heights.
+## Lets the keys decide, then moves smoothly between the two heights.
 func _physics_process(delta: float) -> void:
-	var i := body.intent
-	if i.jump or (i.sprint and i.move_dir != Vector3.ZERO and body.is_on_floor()):
-		set_crouched(false)
-	elif i.crouch_pressed and body.is_on_floor():
-		set_crouched(not crouched)
+	if not body.state_machine.current.locks_crouch:
+		_read_keys(body.intent)
 	blend = move_toward(blend, 1.0 if crouched else 0.0, delta * 6.0)
 	body.animation.crouch = blend
 
@@ -44,3 +41,10 @@ func set_crouched(on: bool) -> void:
 ## Would the body still fit if it stood up now?
 func has_headroom() -> bool:
 	return not body.test_move(body.global_transform, Vector3.UP * (STAND_HEIGHT - CROUCH_HEIGHT))
+
+## Jumping and sprinting stand us up; the crouch key toggles.
+func _read_keys(intent: CombatIntent) -> void:
+	if intent.jump or (intent.sprint and intent.move_dir != Vector3.ZERO and body.is_on_floor()):
+		set_crouched(false)
+	elif intent.crouch_pressed and body.is_on_floor():
+		set_crouched(not crouched)
