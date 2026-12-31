@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://bbamt8ax6vpq1"]
 
+[ext_resource type="PackedScene" uid="uid://b6b7d7osa1qhj" path="res://inventory/pickup.tscn" id="1_1sy00"]
 [ext_resource type="PackedScene" uid="uid://cf0xvlpm5cvaa" path="res://player/player.tscn" id="1_f8tmb"]
+[ext_resource type="PackedScene" path="res://interaction/crate.tscn" id="1_wgqd8"]
 [ext_resource type="Script" uid="uid://hux8pw76jvc4" path="res://world/cliff_maker.gd" id="2_1r35i"]
+[ext_resource type="Resource" uid="uid://nscg5xn1ohqr" path="res://data/items/cellar_key.tres" id="2_2f8au"]
+[ext_resource type="PackedScene" uid="uid://bwbrrgjlnfher" path="res://interaction/door.tscn" id="3_8fejj"]
+[ext_resource type="PackedScene" path="res://interaction/lever.tscn" id="4_nyg4o"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p580a"]
 size = Vector3(50, 1, 50)
@@ -37,6 +42,13 @@ size = Vector3(3, 0.5, 1)
 size = Vector3(3, 0.5, 1)
 
 [node name="Training" type="Node3D" unique_id=524059748]
+
+[node name="Pickup" parent="." unique_id=99958598 instance=ExtResource("1_1sy00")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8338937, 0.10458124, -0.8982067)
+item = ExtResource("2_2f8au")
+
+[node name="Crate" parent="." unique_id=963229483 instance=ExtResource("1_wgqd8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.4267883)
 
 [node name="Player" parent="." unique_id=1035956237 instance=ExtResource("1_f8tmb")]
 
@@ -106,3 +118,16 @@ transform = Transform3D(-0.115277015, 0, 0.9933334, 0, 1, 0, -0.9933334, 0, -0.1
 collision_layer = 65
 script = ExtResource("2_1r35i")
 roughness = 0.35
+
+[node name="Door" parent="." unique_id=1238643734 instance=ExtResource("3_8fejj")]
+transform = Transform3D(-0.11499045, 0, -0.9933666, 0, 1, 0, 0.9933666, 0, -0.11499045, 4.1014724, 0.026790619, 0)
+locked = true
+key = ExtResource("2_2f8au")
+
+[node name="Lever" parent="." unique_id=2064574114 instance=ExtResource("4_nyg4o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.159898, 1.3249059, 1.3471181)
+
+[connection signal="interacted" from="Lever/Use" to="Door" method="unlock" unbinds=1]
+
+[editable path="Pickup"]
+[editable path="Lever"]

@@ -15,6 +15,10 @@ run/main_scene="uid://bbamt8ax6vpq1"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameEvents="*uid://rnnry8axs6c"
+
 [debug]
 
 gdscript/warnings/untyped_declaration=1
@@ -770,6 +774,7 @@ quick_load={
 3d_physics/layer_5="Lances"
 3d_physics/layer_6="Triggers"
 3d_physics/layer_7="Climbable"
+3d_physics/layer_8="Props"
 
 [physics]
 

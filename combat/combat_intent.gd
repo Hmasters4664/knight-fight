@@ -15,4 +15,9 @@ var jump := false                # true for one frame per press
 var jump_held := false
 var crouch_pressed := false      # true for one frame per press
 var lean := 0.0                  # -1 = left, 1 = right
+var interact := false            # true while held
+var interact_pressed := false    # true for one frame per press
+var aim_from := Vector3.ZERO     # where the eyes are, world space
+var aim_dir := Vector3.FORWARD   # where they look
 var move_input := Vector2.ZERO   # raw stick or keys: x = right, y = forward (up, on a wall)
+var quick_slot := -1             # 0-7 for one frame per press, else -1

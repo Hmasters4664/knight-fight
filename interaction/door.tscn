@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bwbrrgjlnfher"]
+
+[ext_resource type="Script" uid="uid://cy356j45opsp8" path="res://interaction/door.gd" id="1_hw7ip"]
+[ext_resource type="Script" uid="uid://vd0jass0pfj4" path="res://interaction/interactable.gd" id="2_13n3y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ik78"]
+albedo_color = Color(0.36, 0.22, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bdquy"]
+material = SubResource("StandardMaterial3D_6ik78")
+size = Vector3(1, 2.1, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jsfg2"]
+size = Vector3(1, 2.1, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n4qm5"]
+albedo_color = Color(0.8, 0.7, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l8cva"]
+material = SubResource("StandardMaterial3D_n4qm5")
+size = Vector3(0.06, 0.06, 0.2)
+
+[node name="Door" type="Node3D" unique_id=1238643734]
+script = ExtResource("1_hw7ip")
+
+[node name="Panel" type="AnimatableBody3D" parent="." unique_id=68453389]
+
+[node name="Mesh" type="MeshInstance3D" parent="Panel" unique_id=1844505682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.05, 0)
+mesh = SubResource("BoxMesh_bdquy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Panel" unique_id=393948043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.05, 0)
+shape = SubResource("BoxShape3D_jsfg2")
+
+[node name="Handle" type="MeshInstance3D" parent="Panel" unique_id=1320781821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1, 0)
+mesh = SubResource("BoxMesh_l8cva")
+
+[node name="Use" type="Node" parent="Panel" unique_id=1813562344]
+script = ExtResource("2_13n3y")
+prompt = "Open"

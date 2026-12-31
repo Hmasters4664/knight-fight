@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 @export var team_id: int = 0
 var intent := CombatIntent.new()
+var hands_busy := false   # carrying something: no sword, no block
 
 @export var weapon: WeaponData
 @export var shield_scene: PackedScene = preload("res://combat/weapons/shield.tscn")
@@ -45,7 +46,8 @@ func equip(new_weapon: WeaponData) -> void:
 func _physics_process(delta: float) -> void:
 	controller.update_intent(intent, delta)
 	state_machine.physics_update(delta)
-	set_hands_free(state_machine.current.hands_free)
+	#set_hands_free(state_machine.current.hands_free)
+	set_hands_free(state_machine.current.hands_free or hands_busy)
 	animation.update_locomotion(velocity, intent.lock_target != null or intent.use_face_yaw, delta)
 	# Climb and Hang share ClimbSpace. Hanging only goes sideways, so y stays 0.
 	var state_name: StringName = state_machine.current.name

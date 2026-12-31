@@ -39,7 +39,16 @@ func update_intent(intent: CombatIntent, _delta: float) -> void:
 	intent.jump = Input.is_action_just_pressed("parkour")
 	intent.jump_held = Input.is_action_pressed("parkour")
 	intent.crouch_pressed = Input.is_action_just_pressed("crouch")
+	intent.interact = Input.is_action_pressed("interact")
+	intent.interact_pressed = Input.is_action_just_pressed("interact")
+	intent.aim_from = camera_pivot.camera.global_position
+	intent.aim_dir = -camera_pivot.camera.global_basis.z
 	intent.lean = Input.get_axis("lean_left", "lean_right")	
+	intent.quick_slot = -1
+	for slot in Inventory.QUICK_SLOTS:
+		if Input.is_action_just_pressed("quick_%d" % (slot + 1)):
+			intent.quick_slot = slot
+	intent.aim_from = camera_pivot.camera.global_position
 
 
 	# First person: face where the camera looks.

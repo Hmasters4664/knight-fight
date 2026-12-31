@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://c55bkks48dr85" path="res://interaction/carryable.gd" id="1_dd7ef"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0y7pj"]
+albedo_color = Color(0.5, 0.36, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_244nl"]
+material = SubResource("StandardMaterial3D_0y7pj")
+size = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nh1ya"]
+size = Vector3(0.6, 0.6, 0.6)
+
+[node name="Crate" type="RigidBody3D" unique_id=963229483]
+collision_layer = 129
+collision_mask = 131
+mass = 8.0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2028282019]
+mesh = SubResource("BoxMesh_244nl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=861896073]
+shape = SubResource("BoxShape3D_nh1ya")
+
+[node name="Use" type="Node" parent="." unique_id=742902021]
+script = ExtResource("1_dd7ef")
+prompt = "Pick up"

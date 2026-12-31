@@ -4,6 +4,11 @@
 [ext_resource type="Resource" uid="uid://cn3pw026uo60w" path="res://data/sword.tres" id="2_g1dw6"]
 [ext_resource type="Script" uid="uid://dcyfa0rurua1b" path="res://combat/components/crouch_component.gd" id="3_yw30f"]
 [ext_resource type="Script" path="res://combat/states/slide_state.gd" id="4_slide"]
+[ext_resource type="Script" uid="uid://btfgj1lmsyhga" path="res://interaction/interactor.gd" id="5_inter"]
+[ext_resource type="Script" uid="uid://di2qe4ac4rlx4" path="res://interaction/carrier.gd" id="6_carry"]
+[ext_resource type="Script" path="res://ui/hud.gd" id="7_hud"]
+[ext_resource type="Script" uid="uid://xdyiblxp7ppq" path="res://inventory/inventory.gd" id="8_inv"]
+[ext_resource type="Script" path="res://ui/game_menus.gd" id="9_menus"]
 
 [node name="Player" unique_id=1035956237 instance=ExtResource("1_oul6g")]
 weapon = ExtResource("2_g1dw6")
@@ -40,5 +45,20 @@ script = ExtResource("4_slide")
 [node name="Crouch" type="Node" parent="." index="14" unique_id=60212078]
 script = ExtResource("3_yw30f")
 metadata/_custom_type_script = "uid://dcyfa0rurua1b"
+
+[node name="Interactor" type="Node" parent="." index="15"]
+script = ExtResource("5_inter")
+
+[node name="Carrier" type="Node" parent="." index="16"]
+script = ExtResource("6_carry")
+
+[node name="Inventory" type="Node" parent="." index="17"]
+script = ExtResource("8_inv")
+
+[node name="HUD" type="CanvasLayer" parent="." index="18"]
+script = ExtResource("7_hud")
+
+[node name="Menus" type="CanvasLayer" parent="." index="19"]
+script = ExtResource("9_menus")
 
 [editable path="Model/Knight"]

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bqvkijikrqb8v"]
+
+[ext_resource type="Script" uid="uid://dkfk02sxsvkxv" path="res://inventory/item_data.gd" id="1_m506g"]
+
+[resource]
+script = ExtResource("1_m506g")
+color = Color(1, 0.84313726, 0, 1)
+max_stack = 999
+metadata/_custom_type_script = "uid://dkfk02sxsvkxv"

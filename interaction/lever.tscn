@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://vd0jass0pfj4" path="res://interaction/interactable.gd" id="1_mw0ve"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_moxjy"]
+albedo_color = Color(0.6, 0.6, 0.65, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j7udj"]
+material = SubResource("StandardMaterial3D_moxjy")
+size = Vector3(0.2, 0.3, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ld1fp"]
+albedo_color = Color(0.8, 0.2, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3k88p"]
+material = SubResource("StandardMaterial3D_ld1fp")
+size = Vector3(0.04, 0.3, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjtyu"]
+size = Vector3(0.25, 0.5, 0.3)
+
+[node name="Lever" type="StaticBody3D" unique_id=2064574114]
+
+[node name="Plate" type="MeshInstance3D" parent="." unique_id=8342527]
+mesh = SubResource("BoxMesh_j7udj")
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=1834471040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.12)
+mesh = SubResource("BoxMesh_3k88p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1098815457]
+shape = SubResource("BoxShape3D_jjtyu")
+
+[node name="Use" type="Node" parent="." unique_id=1904790670]
+script = ExtResource("1_mw0ve")
+prompt = "Pull"

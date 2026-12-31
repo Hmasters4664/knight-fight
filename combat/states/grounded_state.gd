@@ -32,6 +32,10 @@ func try_start_action() -> bool:
 
 	if combatant.weapon == null:
 		return false
+
+	if combatant.hands_busy:
+		return false
+		
 	if intent.attack_light or intent.attack_heavy:
 		var weapon := combatant.weapon
 		var cost := weapon.stamina_heavy if intent.attack_heavy else weapon.stamina_light
