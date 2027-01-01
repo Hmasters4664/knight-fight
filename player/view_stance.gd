@@ -4,6 +4,7 @@ extends Node
 
 
 const CROUCH_EYE := 1.0 # metres above the feet
+const CRAWL_EYE := 0.55
 const SLIDE_EYE := Vector3(0.0, 0.55, -0.45) # low, and leaning back behind the feet
 
 @export var lean_distance: float = 0.45
@@ -15,23 +16,29 @@ var _lean := 0.0 # -1 = fully left, 1 = fully right
 var _dip := 0.0 # metres the view is pushed down after a landing
 var _dip_goal := 0.0
 var _base_fov := 80.0
+var _kick := Vector2.ZERO
+var _kick_goal := Vector2.ZERO
 
 @onready var camera_rig := get_parent() as CameraRig
 
 
 ## Called by the rig every frame, right after it has put the camera at the eyes.
-func apply(delta: float) -> void:
-	if not camera_rig.first_person:
-		return
-	
+func apply(delta: float) -> void:	
 	var body := camera_rig.get_parent() as Combatant
 	var crouch := body.get_node_or_null(^"Crouch") as CrouchComponent
 	if crouch:
+		# No crawl clip yet, so we hide our own body instead of looking at it from below.
+		body.model.visible = not camera_rig.first_person or crouch.crawl_blend < 0.5
+	if not camera_rig.first_person:
+		return
+	if crouch:
 		camera_rig.position.y = lerpf(camera_rig.position.y, CROUCH_EYE, crouch.blend)
+		camera_rig.position.y = lerpf(camera_rig.position.y, CRAWL_EYE, crouch.crawl_blend)
 
 	_apply_slide(body)
 	_apply_lean(body, delta)
 	_apply_speed(body, delta)
+	_apply_kick(delta)
 
 ## Slides the view sideways and rolls it, as far as the wall beside us allows.
 func _apply_lean(body: Combatant, delta: float) -> void:
@@ -60,7 +67,11 @@ func _room_beside(body: Combatant, side: Vector3) -> float:
 func _ready() -> void:
 	await camera_rig.ready   # the rig's own variables are filled in after ours
 	_base_fov = camera_rig.camera.fov
-	(camera_rig.get_parent() as Combatant).landed.connect(_on_landed)
+	var body := camera_rig.get_parent() as Combatant
+	body.landed.connect(_on_landed)
+	body.state_machine.state_changed.connect(_on_state_changed)
+	body.hit_resolved.connect(_on_landed)
+	
 
 
 ## Widens the view at a sprint, and lets the landing dip sink in and spring back.
@@ -87,3 +98,30 @@ func _apply_slide(body: Combatant) -> void:
 	var eyes := Basis(Vector3.UP, camera_rig.rotation.y + PI) * SLIDE_EYE
 	camera_rig.position = camera_rig.position.lerp(eyes, slide)
 	camera_rig.aim_offset = -deg_to_rad(slide_arm_deg) * slide
+
+
+## The view follows our own swing a little.
+func _on_state_changed(_from: StringName, to: StringName) -> void:
+	if to == &"Attack":
+		kick(1.0, 1.5)
+
+
+## Pushes the view by a few degrees; it springs back by itself.
+func kick(up_deg: float, side_deg: float = 0.0) -> void:
+	_kick_goal += Vector2(deg_to_rad(up_deg), deg_to_rad(side_deg))
+
+
+## Fast out, slow back. Only the camera moves, so your aim stays where you put it.
+func _apply_kick(delta: float) -> void:
+	_kick = _kick.lerp(_kick_goal, 1 - exp(-30.0 * delta))
+	_kick_goal = _kick_goal.lerp(Vector2.ZERO, 1.0 - exp(-10.0 * delta))
+
+## Getting hit throws the view around; blocking and parrying, less so.
+func _on_hit(result: Combatant.HitResult, _attacker: Combatant) -> void:
+	match result:
+		Combatant.HitResult.CLEAN:
+			kick(5.0,randf_range(-6.0,6.0))
+		Combatant.HitResult.BLOCKED: 
+			kick(2.0)
+		Combatant.HitResult.PARRIED:
+			kick(-1.5)

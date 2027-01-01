@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dmps3xxt0i8l5"]
+
+[ext_resource type="Script" uid="uid://dxj7u3e6qigpk" path="res://world/tazir_embassy/embassy_builder.gd" id="1_uo7k2"]
+[ext_resource type="PackedScene" uid="uid://cf0xvlpm5cvaa" path="res://player/player.tscn" id="2_aeqrg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_t02le"]
+
+[sub_resource type="Sky" id="Sky_hrotl"]
+sky_material = SubResource("ProceduralSkyMaterial_t02le")
+
+[sub_resource type="Environment" id="Environment_mnpib"]
+background_mode = 2
+sky = SubResource("Sky_hrotl")
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.77, 0.8, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 2
+
+[node name="TazirEmbassy" type="Node3D" unique_id=774906811]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=533107299]
+transform = Transform3D(0.81915206, 0.4262504, -0.38379753, 0, 0.66913056, 0.74314487, 0.57357645, -0.6087487, 0.54811966, 0, 0, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 160.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1715998447]
+environment = SubResource("Environment_mnpib")
+
+[node name="Building" type="Node3D" parent="." unique_id=857859494]
+script = ExtResource("1_uo7k2")
+
+[node name="Player" parent="." unique_id=1035956237 instance=ExtResource("2_aeqrg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 48)

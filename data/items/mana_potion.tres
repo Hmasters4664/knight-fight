@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://cdsvu6r0fk5ve"]
+
+[ext_resource type="Script" uid="uid://dsmjbx6ns7p5p" path="res://inventory/potion_data.gd" id="1_xib6r"]
+
+[resource]
+script = ExtResource("1_xib6r")
+mana = 50.0
+id = &"mnapotion001"
+display_name = "Mana Potion"
+color = Color(0.1559675, 0.035783578, 0.70984185, 1)
+metadata/_custom_type_script = "uid://dsmjbx6ns7p5p"

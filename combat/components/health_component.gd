@@ -31,3 +31,11 @@ func describe(grip: Grip) -> void:
 func reset() -> void:
 	hp = max_hp
 	changed.emit(hp, max_hp)
+
+
+## Gives health back, up to the maximum.
+func heal(amount: int) -> void:
+	if hp <= 0 or amount <= 0:
+		return
+	hp = mini(hp + amount, max_hp)
+	changed.emit(hp, max_hp)

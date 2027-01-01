@@ -3,7 +3,7 @@ extends Node3D
 
 
 # Measured in the knight's own space: +Y is up, +Z is the way he faces.
-const EYE_FROM_HEAD := Vector3(0.0, 0.08, 0.10)   # from the Head bone to the eyes
+const EYE_FROM_HEAD := Vector3(0.0, 0.08, 0.20)   # from the Head bone to the eyes
 const EYE_REST := Vector3(0.0, 1.65, 0.12)
 const EYE_MIN := Vector3(-0.12, 1.30, 0.0)        # limits, so a dodge roll
 const EYE_MAX := Vector3(0.12, 1.80, 0.50)        # doesn't roll the camera
@@ -30,7 +30,7 @@ var _view_tween: Tween
 @export var stick_sensitivity: float = 3.0
 @export var min_pitch_deg: float = -60.0 # minimum pitch angle in degrees (How far I look up or down)
 @export var max_pitch_deg: float = 30.0 # maximum pitch angle in degrees (How far I look up or down)
-@export var first_person_min_pitch_deg: float = -45.0 # minimum pitch angle in degrees (How far I look up or down)
+@export var first_person_min_pitch_deg: float = -90.0 # minimum pitch angle in degrees (How far I look up or down)
 @export var first_person_max_pitch_deg: float = 70.0 # maximum pitch angle in degrees (How far I look up or down)
 @export var third_person_length: float = 3.5
 @export var third_person_offset: float = 0.6

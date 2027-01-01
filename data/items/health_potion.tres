@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://8sa25cusofxw"]
+
+[ext_resource type="Script" uid="uid://dsmjbx6ns7p5p" path="res://inventory/potion_data.gd" id="1_8kas0"]
+
+[resource]
+script = ExtResource("1_8kas0")
+health = 40
+id = &"hlthptn001"
+display_name = "Health Potion"
+color = Color(0.5445697, 0, 0.061683737, 1)
+metadata/_custom_type_script = "uid://dsmjbx6ns7p5p"

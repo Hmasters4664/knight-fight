@@ -3,12 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://bg7dkn6fypafx" path="res://combat/knight.tscn" id="1_oul6g"]
 [ext_resource type="Resource" uid="uid://cn3pw026uo60w" path="res://data/sword.tres" id="2_g1dw6"]
 [ext_resource type="Script" uid="uid://dcyfa0rurua1b" path="res://combat/components/crouch_component.gd" id="3_yw30f"]
-[ext_resource type="Script" path="res://combat/states/slide_state.gd" id="4_slide"]
+[ext_resource type="Script" uid="uid://jdgg6g3xhcpt" path="res://combat/states/slide_state.gd" id="4_slide"]
 [ext_resource type="Script" uid="uid://btfgj1lmsyhga" path="res://interaction/interactor.gd" id="5_inter"]
 [ext_resource type="Script" uid="uid://di2qe4ac4rlx4" path="res://interaction/carrier.gd" id="6_carry"]
-[ext_resource type="Script" path="res://ui/hud.gd" id="7_hud"]
+[ext_resource type="Script" uid="uid://cqqh8t7dyh536" path="res://ui/hud.gd" id="7_hud"]
 [ext_resource type="Script" uid="uid://xdyiblxp7ppq" path="res://inventory/inventory.gd" id="8_inv"]
-[ext_resource type="Script" path="res://ui/game_menus.gd" id="9_menus"]
+[ext_resource type="Script" uid="uid://dkfk02sxsvkxv" path="res://inventory/item_data.gd" id="8_kb6p2"]
+[ext_resource type="Script" uid="uid://cv4qhxxe36tlk" path="res://ui/game_menus.gd" id="9_menus"]
+[ext_resource type="Resource" uid="uid://cdsvu6r0fk5ve" path="res://data/items/mana_potion.tres" id="9_wodsf"]
+[ext_resource type="Resource" uid="uid://8sa25cusofxw" path="res://data/items/health_potion.tres" id="10_32hag"]
+[ext_resource type="Script" uid="uid://cy3hhv0gqcuid" path="res://combat/components/mana_component.gd" id="10_mana"]
+[ext_resource type="Script" uid="uid://dmjwpm03pq1qf" path="res://ui/death_screen.gd" id="11_death"]
 
 [node name="Player" unique_id=1035956237 instance=ExtResource("1_oul6g")]
 weapon = ExtResource("2_g1dw6")
@@ -17,48 +22,55 @@ weapon = ExtResource("2_g1dw6")
 visible = false
 
 [node name="GeneralSkeleton" parent="Model/Knight/Armature" parent_id_path=PackedInt32Array(676653382, 855730588) index="0" unique_id=1692474875]
-bones/1/position = Vector3(0.005328679, 0.87693465, -0.08667287)
-bones/1/rotation = Quaternion(-0.04498479, -0.115895376, -0.005254378, 0.9922283)
-bones/3/rotation = Quaternion(0.09205789, 0.00011252403, 0.000254102, 0.9957537)
-bones/4/rotation = Quaternion(0.09206542, 0.000320296, 0.00024751746, 0.9957529)
-bones/5/rotation = Quaternion(-0.09206542, -0.00021670238, -0.00026040652, 0.99575293)
-bones/6/rotation = Quaternion(0.08051438, 0.095737785, 0.0077531086, 0.9921148)
-bones/7/rotation = Quaternion(0.48791063, 0.52647066, 0.5265157, -0.4555801)
-bones/8/rotation = Quaternion(-0.06108284, 0.8178555, -0.57208866, 0.00979892)
-bones/9/rotation = Quaternion(0.19181338, -0.65126264, 0.18514273, 0.7104835)
-bones/31/rotation = Quaternion(0.5401425, -0.47439557, -0.47478527, -0.50771433)
-bones/32/rotation = Quaternion(0.08973107, 0.8247711, -0.5582201, -0.009561358)
-bones/33/rotation = Quaternion(0.2922526, 0.5424709, -0.2047733, 0.7605141)
-bones/55/rotation = Quaternion(-0.0007795237, 0.124395445, 0.9859539, -0.1114462)
-bones/56/rotation = Quaternion(0.016534965, 0.98198855, -0.15073106, 0.112717494)
-bones/57/rotation = Quaternion(-0.09449971, 0.72873425, -0.67821586, 0.006279219)
-bones/60/rotation = Quaternion(0.00081413635, -0.10757538, 0.9873594, 0.116397895)
-bones/61/rotation = Quaternion(-0.029819278, 0.92877936, -0.083572865, -0.35985455)
-bones/62/rotation = Quaternion(0.17150438, 0.6458784, -0.74392253, -0.0026020491)
+bones/1/position = Vector3(0.0053020497, 0.876539, -0.0868375)
+bones/1/rotation = Quaternion(-0.043745868, -0.11590185, -0.005109669, 0.9922837)
+bones/3/rotation = Quaternion(0.09401837, 0.00011302846, 0.00025306, 0.9955704)
+bones/4/rotation = Quaternion(0.094042405, 0.00032190402, 0.00024639873, 0.99556816)
+bones/5/rotation = Quaternion(-0.09404239, -0.00021779258, -0.00025962852, 0.99556816)
+bones/6/rotation = Quaternion(0.08019503, 0.09576528, 0.007404187, 0.9921406)
+bones/7/rotation = Quaternion(0.4885552, 0.52625275, 0.52671695, -0.45490783)
+bones/8/rotation = Quaternion(-0.058851905, 0.81819946, -0.57183075, 0.009794332)
+bones/9/rotation = Quaternion(0.19244388, -0.6524534, 0.186519, 0.7088587)
+bones/31/rotation = Quaternion(0.54077494, -0.474254, -0.47491086, -0.5070555)
+bones/32/rotation = Quaternion(0.086975046, 0.8243073, -0.5593399, -0.009580508)
+bones/33/rotation = Quaternion(0.2917822, 0.54410243, -0.20542319, 0.75935316)
+bones/55/rotation = Quaternion(-0.00078221795, 0.12711896, 0.9855623, -0.11183512)
+bones/56/rotation = Quaternion(0.01684021, 0.9815691, -0.15351237, 0.112572804)
+bones/57/rotation = Quaternion(-0.09448824, 0.72788495, -0.67912894, 0.006277838)
+bones/60/rotation = Quaternion(0.000825522, -0.104577616, 0.9874882, 0.118024975)
+bones/61/rotation = Quaternion(-0.03146409, 0.9284989, -0.08790112, -0.35940683)
+bones/62/rotation = Quaternion(0.17145534, 0.64420915, -0.74538064, -0.002285056)
 
 [node name="AnimationController" parent="." index="9" unique_id=1485967773]
 ready_arm = 1.0
 
-[node name="Slide" type="Node" parent="StateMachine" index="11"]
+[node name="Slide" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(256774596) index="11" unique_id=414938541]
 script = ExtResource("4_slide")
 
 [node name="Crouch" type="Node" parent="." index="14" unique_id=60212078]
 script = ExtResource("3_yw30f")
 metadata/_custom_type_script = "uid://dcyfa0rurua1b"
 
-[node name="Interactor" type="Node" parent="." index="15"]
+[node name="Interactor" type="Node" parent="." index="15" unique_id=1388194815]
 script = ExtResource("5_inter")
 
-[node name="Carrier" type="Node" parent="." index="16"]
+[node name="Carrier" type="Node" parent="." index="16" unique_id=626038285]
 script = ExtResource("6_carry")
 
-[node name="Inventory" type="Node" parent="." index="17"]
+[node name="Inventory" type="Node" parent="." index="17" unique_id=19002870]
 script = ExtResource("8_inv")
+starting_items = Array[ExtResource("8_kb6p2")]([ExtResource("9_wodsf"), ExtResource("10_32hag")])
 
-[node name="HUD" type="CanvasLayer" parent="." index="18"]
+[node name="Mana" type="Node" parent="." index="18" unique_id=511883985]
+script = ExtResource("10_mana")
+
+[node name="HUD" type="CanvasLayer" parent="." index="19" unique_id=1337427449]
 script = ExtResource("7_hud")
 
-[node name="Menus" type="CanvasLayer" parent="." index="19"]
+[node name="Menus" type="CanvasLayer" parent="." index="20" unique_id=387178910]
 script = ExtResource("9_menus")
+
+[node name="DeathScreen" type="CanvasLayer" parent="." index="21" unique_id=235091312]
+script = ExtResource("11_death")
 
 [editable path="Model/Knight"]

@@ -14,3 +14,8 @@ func physics_update(_delta: float) -> void:
 	combatant.movement.move(still, _delta)
 	if time_left <= 0.0:
 		machine.transition(&"Idle")
+
+
+## The opening is over.
+func exit() -> void:
+	combatant.exposed = 1.0

@@ -31,15 +31,22 @@ size = Vector3(5, 2, 0.5)
 size = Vector3(5, 2, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nyg4o"]
+size = Vector3(1, 12, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_wgqd8"]
-size = Vector3(1, 1.3, 1)
+size = Vector3(1, 12, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_47a2i"]
 size = Vector3(3, 0.5, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1sy00"]
 size = Vector3(3, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2f8au"]
+size = Vector3(12, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vkehr"]
+size = Vector3(12, 1, 2)
 
 [node name="Training" type="Node3D" unique_id=524059748]
 
@@ -59,6 +66,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape3D_p580a")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="floor" unique_id=119643901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0641475, -0.2946111, -0.43063092)
 mesh = SubResource("PlaneMesh_8fejj")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=788085626]
@@ -108,9 +116,11 @@ mesh = SubResource("BoxMesh_wgqd8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6661777, 1.8801272, -8.21294)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Beam" unique_id=808477639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.817958, 0)
 shape = SubResource("BoxShape3D_47a2i")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Beam" unique_id=1120531729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.831397, 0)
 mesh = SubResource("BoxMesh_1sy00")
 
 [node name="Cliff" type="StaticBody3D" parent="." unique_id=1457014242]
@@ -126,6 +136,26 @@ key = ExtResource("2_2f8au")
 
 [node name="Lever" parent="." unique_id=2064574114 instance=ExtResource("4_nyg4o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.159898, 1.3249059, 1.3471181)
+
+[node name="Vent" type="CSGBox3D" parent="." unique_id=1337953325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.617, 1, 0)
+use_collision = true
+size = Vector3(3, 2, 4)
+
+[node name="Hole" type="CSGBox3D" parent="Vent" unique_id=394475380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+operation = 2
+size = Vector3(0.8, 1, 5)
+
+[node name="Ramp" type="StaticBody3D" parent="." unique_id=1024814301]
+transform = Transform3D(0.83877903, -0.544472, 0, 0.544472, 0.83877903, 0, 0, 0, 1, -5.022987, 3.411441, -7.744075)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Ramp" unique_id=753946565]
+mesh = SubResource("BoxMesh_2f8au")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp" unique_id=818400053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010275364, -0.006669998, 0)
+shape = SubResource("BoxShape3D_vkehr")
 
 [connection signal="interacted" from="Lever/Use" to="Door" method="unlock" unbinds=1]
 

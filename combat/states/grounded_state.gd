@@ -17,6 +17,10 @@ func try_start_action() -> bool:
 	else:
 		_off_floor = 0.0
 
+	# If crawling, we can't jump or stand up
+	if combatant.crawling:
+		return false
+
 	if intent.jump:
 		if not try_traverse():
 			machine.transition(&"Air", {"jump": true})

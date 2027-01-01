@@ -1,3 +1,4 @@
+class_name AttackState
 extends State
 
 const BUFFER_FROM := 0.3   # presses before this point in a swing are ignored
@@ -80,3 +81,19 @@ func _update_strikes(active: bool) -> void:
 		strikes.activate(roundi(base * _attack.damage_mult), _attack.hand, _attack.each_weapon_hits)
 	elif not active and strikes.active:
 		strikes.deactivate()
+
+## True before the blade can hit: the moment to react. (before the blade starts its active attack movement)
+func in_windup() -> bool:
+	var progress := _elapsed / _length
+	return progress < _attack.active_start
+
+
+## Seconds until the blade can hit.
+func time_to_active() -> float:
+	return maxf(_attack.active_start * _length - _elapsed, 0.0)
+
+
+
+## Is this the moment to press for the next hit of the combo?
+func accepts_next() -> bool:
+	return not _heavy and not _queued and _elapsed / _length >= BUFFER_FROM
